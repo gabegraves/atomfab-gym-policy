@@ -1,0 +1,142 @@
+[
+  {
+    "seed": 845319,
+    "episodes": 128,
+    "distinct_starts": 123,
+    "metrics": {
+      "policy": {
+        "complete": 70,
+        "damage": 29,
+        "accuracy": 89.0625,
+        "exposure": 11.078125,
+        "actions": 5.5390625
+      },
+      "joint_dp": {
+        "complete": 96,
+        "damage": 24,
+        "accuracy": 90.234375,
+        "exposure": 12.8046875,
+        "actions": 5.453125
+      },
+      "sparse": {
+        "complete": 0,
+        "damage": 38,
+        "accuracy": 52.473958333333336,
+        "exposure": 5.796875,
+        "actions": 5.796875
+      },
+      "shaped": {
+        "complete": 0,
+        "damage": 36,
+        "accuracy": 52.083333333333336,
+        "exposure": 6.3046875,
+        "actions": 5.875
+      },
+      "exposure": {
+        "complete": 82,
+        "damage": 41,
+        "accuracy": 86.71875,
+        "exposure": 13.0390625,
+        "actions": 4.6015625
+      },
+      "random": {
+        "complete": 0,
+        "damage": 31,
+        "accuracy": 47.13541666666667,
+        "exposure": 11.9296875,
+        "actions": 6.1640625
+      },
+      "greedy": {
+        "complete": 6,
+        "damage": 17,
+        "accuracy": 68.09895833333333,
+        "exposure": 6.4609375,
+        "actions": 6.4609375
+      },
+      "dose_aware": {
+        "complete": 73,
+        "damage": 33,
+        "accuracy": 89.19270833333333,
+        "exposure": 11.015625,
+        "actions": 5.40625
+      },
+      "planner": {
+        "complete": 79,
+        "damage": 18,
+        "accuracy": 89.19270833333333,
+        "exposure": 11.4453125,
+        "actions": 5.640625
+      }
+    }
+  },
+  {
+    "seed": 3182026,
+    "episodes": 64,
+    "distinct_starts": 64,
+    "metrics": {
+      "policy": {
+        "complete": 37,
+        "damage": 9,
+        "accuracy": 91.92708333333333,
+        "exposure": 11.5625,
+        "actions": 5.78125
+      },
+      "joint_dp": {
+        "complete": 48,
+        "damage": 10,
+        "accuracy": 92.44791666666667,
+        "exposure": 12.8125,
+        "actions": 5.515625
+      },
+      "sparse": {
+        "complete": 0,
+        "damage": 20,
+        "accuracy": 53.90625,
+        "exposure": 5.84375,
+        "actions": 5.84375
+      },
+      "shaped": {
+        "complete": 0,
+        "damage": 20,
+        "accuracy": 53.645833333333336,
+        "exposure": 6.546875,
+        "actions": 5.90625
+      },
+      "exposure": {
+        "complete": 47,
+        "damage": 16,
+        "accuracy": 90.625,
+        "exposure": 13.75,
+        "actions": 4.75
+      },
+      "random": {
+        "complete": 0,
+        "damage": 11,
+        "accuracy": 48.177083333333336,
+        "exposure": 12.703125,
+        "actions": 6.453125
+      },
+      "greedy": {
+        "complete": 4,
+        "damage": 11,
+        "accuracy": 70.3125,
+        "exposure": 6.375,
+        "actions": 6.375
+      },
+      "dose_aware": {
+        "complete": 39,
+        "damage": 10,
+        "accuracy": 92.1875,
+        "exposure": 11.671875,
+        "actions": 5.78125
+      },
+      "planner": {
+        "complete": 41,
+        "damage": 7,
+        "accuracy": 92.1875,
+        "exposure": 12.015625,
+        "actions": 5.890625
+      }
+    }
+  }
+]

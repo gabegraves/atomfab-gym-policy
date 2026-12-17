@@ -1,0 +1,127 @@
+{
+  "backend": "hybrid",
+  "target": "Seven shots to close a ring",
+  "lam_exp": 0.004,
+  "lam_act": 0.002,
+  "lambda_grid": [
+    0.2,
+    0.5,
+    0.85,
+    1.4,
+    2.5
+  ],
+  "studies": {
+    "demo": {
+      "seed": 845319,
+      "trials": 128,
+      "points": [
+        {
+          "trials": 128,
+          "built": 96,
+          "damage": 29,
+          "accuracy_pct": 90.62,
+          "mean_exposure": 13.02,
+          "mean_shots": 5.02,
+          "valid": 128,
+          "dmg_pen": 0.2
+        },
+        {
+          "trials": 128,
+          "built": 95,
+          "damage": 26,
+          "accuracy_pct": 89.71,
+          "mean_exposure": 12.84,
+          "mean_shots": 5.23,
+          "valid": 128,
+          "dmg_pen": 0.5
+        },
+        {
+          "trials": 128,
+          "built": 96,
+          "damage": 24,
+          "accuracy_pct": 90.23,
+          "mean_exposure": 12.8,
+          "mean_shots": 5.45,
+          "valid": 128,
+          "dmg_pen": 0.85
+        },
+        {
+          "trials": 128,
+          "built": 95,
+          "damage": 23,
+          "accuracy_pct": 89.71,
+          "mean_exposure": 12.73,
+          "mean_shots": 5.46,
+          "valid": 128,
+          "dmg_pen": 1.4
+        },
+        {
+          "trials": 128,
+          "built": 88,
+          "damage": 20,
+          "accuracy_pct": 87.24,
+          "mean_exposure": 11.55,
+          "mean_shots": 5.61,
+          "valid": 128,
+          "dmg_pen": 2.5
+        }
+      ]
+    },
+    "repeat": {
+      "seed": 3182026,
+      "trials": 64,
+      "points": [
+        {
+          "trials": 64,
+          "built": 49,
+          "damage": 13,
+          "accuracy_pct": 92.97,
+          "mean_exposure": 13.23,
+          "mean_shots": 5.16,
+          "valid": 64,
+          "dmg_pen": 0.2
+        },
+        {
+          "trials": 64,
+          "built": 49,
+          "damage": 11,
+          "accuracy_pct": 92.97,
+          "mean_exposure": 13.03,
+          "mean_shots": 5.38,
+          "valid": 64,
+          "dmg_pen": 0.5
+        },
+        {
+          "trials": 64,
+          "built": 48,
+          "damage": 10,
+          "accuracy_pct": 92.45,
+          "mean_exposure": 12.81,
+          "mean_shots": 5.52,
+          "valid": 64,
+          "dmg_pen": 0.85
+        },
+        {
+          "trials": 64,
+          "built": 48,
+          "damage": 9,
+          "accuracy_pct": 92.71,
+          "mean_exposure": 12.95,
+          "mean_shots": 5.61,
+          "valid": 64,
+          "dmg_pen": 1.4
+        },
+        {
+          "trials": 64,
+          "built": 47,
+          "damage": 6,
+          "accuracy_pct": 91.67,
+          "mean_exposure": 11.88,
+          "mean_shots": 5.84,
+          "valid": 64,
+          "dmg_pen": 2.5
+        }
+      ]
+    }
+  }
+}

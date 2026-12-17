@@ -1,0 +1,138 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:04.535
+Watch this silicon atom.
+I'm aiming the electron beam
+
+2
+00:00:04.535 --> 00:00:08.253
+at the carbon next to it,
+hoping they'll trade places.
+
+3
+00:00:08.483 --> 00:00:12.388
+There it goes, the wrong way.
+Now it takes two moves
+
+4
+00:00:12.388 --> 00:00:14.853
+just to get that atom into the ring.
+
+5
+00:00:15.283 --> 00:00:20.238
+I gave my controller seven shots
+to put six silicon atoms in a ring.
+
+6
+00:00:20.238 --> 00:00:24.687
+Here in the simulation,
+it uses every last shot.
+
+7
+00:00:25.017 --> 00:00:28.802
+I trained a neural network
+to pick the atom, where to aim,
+
+8
+00:00:28.802 --> 00:00:33.472
+and how much exposure to use.
+It earns a reward for finishing,
+
+9
+00:00:33.472 --> 00:00:35.953
+and pays a penalty for damage.
+
+10
+00:00:36.383 --> 00:00:40.748
+Look at what it does after that first slip.
+It leaves our atom alone,
+
+11
+00:00:40.748 --> 00:00:43.720
+and moves the other four into place.
+
+12
+00:00:44.050 --> 00:00:48.465
+That leaves two shots.
+One to get back to where we started,
+
+13
+00:00:48.465 --> 00:00:50.720
+and one to close the ring.
+
+14
+00:00:51.950 --> 00:00:56.795
+Let me rewind to that same slip.
+This time I'll use a planner
+
+15
+00:00:56.795 --> 00:00:59.520
+that knows the odds of each outcome.
+
+16
+00:00:59.850 --> 00:01:04.095
+It works backwards from the last shot,
+weighing the chance of finishing
+
+17
+00:01:04.095 --> 00:01:07.987
+against the risk of damage
+and the cost of each move.
+
+18
+00:01:08.350 --> 00:01:12.415
+It turns the atom right around,
+and raises the exposure.
+
+19
+00:01:12.415 --> 00:01:17.420
+That makes a swap more likely,
+but it also makes damage more likely.
+
+20
+00:01:17.817 --> 00:01:21.272
+With one shot left, there's just one gap.
+
+21
+00:01:21.272 --> 00:01:24.687
+And this time, the beam damages the sheet.
+
+22
+00:01:25.817 --> 00:01:28.782
+If you only saw this run,
+you'd pick the network.
+
+23
+00:01:28.782 --> 00:01:33.872
+Across 128 paired trials,
+it finished 70 rings.
+
+24
+00:01:33.872 --> 00:01:36.587
+The planner finished 96.
+
+25
+00:01:37.017 --> 00:01:39.702
+Even the starter agent
+that learned just the exposure
+
+26
+00:01:39.702 --> 00:01:44.853
+finished more rings than my network,
+though it damaged more sheets.
+
+27
+00:01:46.083 --> 00:01:49.788
+You can replay trial 10
+in the offline viewer.
+
+28
+00:01:49.788 --> 00:01:53.618
+These odds come from a simulator.
+We'd need measurements
+
+29
+00:01:53.618 --> 00:01:56.853
+before choosing beam settings
+on a microscope.

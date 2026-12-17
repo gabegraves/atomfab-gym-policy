@@ -1,0 +1,8 @@
+# Optional training supplement dependencies.
+# Install inside the base submission environment created per the root README.md:
+#   uv pip install "atomfab-gym[notebook,physics] @ git+https://github.com/glorenz1/atomfab-gym.git@28e3492c5cb6b50b943d418387cbcced1f6af98b" numpy==2.5.5 gymnasium==1.4.0 ase==3.30.0
+# Then install PyTorch for training:
+#   uv pip install -r training/requirements.txt
+# For CPU-only PyTorch wheels on Linux/Windows, add:
+#   --index-url https://download.pytorch.org/whl/cpu
+torch>=2.2
