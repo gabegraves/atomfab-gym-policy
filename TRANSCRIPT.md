@@ -1,65 +1,23 @@
-# Seven shots to build a silicon ring
+# Learning to close a silicon ring in seven simulated beam shots
 
-Gabe Graves · AtomFab Gym · Microscopy Hackathon 3.18
+Gabe Graves, Trained Matter · Microscopy Hackathon 3, challenge 3.18
 
-[Film](demo_318_atomfab.mp4) · [English captions](demo_318_atomfab.vtt) · [Simulation records](fabrication.zip) · [Training details](TRAINING.md)
+All scenes show a simulation. The opening scenes are schematics. From 0:22.8 the film shows recorded commands and outcomes for demonstration trial 79, then results for 320 paired simulations. Motion between sites is illustrative. These local results are independent of competition scoring.
 
-Open `report.html` from the extracted archive. At episode 10 switch between `policy` and `joint_dp`. The model records the silicon sites after each shot. The animation illustrates how they change. The white outline follows the atom that starts at site 24. Exposure units and damage events come from the simulator.
+**0:00.4**  Hi, I'm Gabe Graves from Trained Matter. An electron beam can push a single silicon atom through graphene, one lattice site at a time. In this simulation, I get seven beam commands to fill six silicon sites.
 
-The film follows the network through a successful recovery. Figure 1 of the [paper](SUMMARY.pdf) follows a failure in episode 79. The table at 1:29 covers all 128 paired trials in the first draw, including both examples. These trials were used during development.
+**0:13.0**  Every command is a gamble. It can move the atom, miss, or damage the sheet. So a controller has to choose which atom to hit, in what order, and how hard.
 
-GPT-6.3 Astra wrote the narration and Chatterbox generated the voice. Gregory Lorenz supplied the simulator, starter agents and viewer. See the [methods and credits](METHODS.md).
+**0:22.8**  Here is paired demo trial seventy-nine. My earlier policy, trained with PPO, shuttles one atom back and forth between the same two sites, and the ring never closes.
 
-## Narration
+**0:33.1**  Same start, new learner. Afterstate fitted value iteration rematches the atoms to the open sites, and closes the ring in five commands.
 
-**00:00:00.500 – 00:00:08.133**
+**0:41.4**  How does it work? It learned from ten thousand, nine hundred and forty-six simulator steps. To score one move, it combines the simulator's probabilities for that move with a learned value for where the atoms end up.
 
-Watch this silicon atom. I'm aiming the electron beam at the carbon next to it, hoping they'll trade places.
+**0:53.1**  Over three hundred and twenty paired trials, it closed two hundred and thirty-seven rings and damaged fifty-seven sheets. The gym's exposure learner closed two hundred and thirteen and damaged ninety-seven. The PPO policy closed one hundred and seventy-six.
 
-**00:00:08.533 – 00:00:14.733**
+**1:06.6**  A separate exact planner, with no learning, closed two hundred and forty. So the learner lands three rings short of exact planning.
 
-There it goes, the wrong way. Now it takes two moves just to get that atom into the ring.
+**1:14.0**  The cost is exposure: it spends more beam per trial than PPO did. And the limits are real. This is a simulator, the learner uses its published probabilities, and these are development trials, not an official score.
 
-**00:00:15.333 – 00:00:24.567**
-
-I gave my controller seven shots to put six silicon atoms in a ring. Here in the simulation, it uses every last shot.
-
-**00:00:25.067 – 00:00:35.833**
-
-I trained a neural network to pick the atom, where to aim, and how much exposure to use. It earns a reward for finishing, and pays a penalty for damage.
-
-**00:00:36.433 – 00:00:43.600**
-
-Look at what it does after that first slip. It leaves our atom alone, and moves the other four into place.
-
-**00:00:44.100 – 00:00:50.600**
-
-That leaves two shots. One to get back to where we started, and one to close the ring.
-
-**00:00:52.000 – 00:00:59.400**
-
-Let me rewind to that same slip. This time I'll use a planner that knows the odds of each outcome.
-
-**00:00:59.900 – 00:01:07.867**
-
-It works backwards from the last shot, weighing the chance of finishing against the risk of damage and the cost of each move.
-
-**00:01:08.400 – 00:01:17.300**
-
-It turns the atom right around, and raises the exposure. That makes a swap more likely, but it also makes damage more likely.
-
-**00:01:17.867 – 00:01:24.567**
-
-With one shot left, there's just one gap. And this time, the beam damages the sheet.
-
-**00:01:25.867 – 00:01:36.467**
-
-If you only saw this run, you'd pick the network. Across a hundred and twenty eight paired trials, it finished seventy rings. The planner finished ninety six.
-
-**00:01:37.067 – 00:01:44.733**
-
-Even the starter agent that learned just the exposure finished more rings than my network, though it damaged more sheets.
-
-**00:01:46.133 – 00:01:56.733**
-
-You can replay trial ten in the offline viewer. These odds come from a simulator. We'd need measurements before choosing beam settings on a microscope.
+**1:26.5**  Every recorded trial replays offline from fabrication.zip in the repository, so you can check each number yourself.

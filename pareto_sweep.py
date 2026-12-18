@@ -16,6 +16,9 @@ from atomfab_gym.evaluation.policy import EvaluationPlan, evaluate
 from exact_joint_dp import ExactJointDPController
 from fabrication_policy import BUDGET, STUDIES, TARGET
 
+# Keep the penalty comparison on the original two draws. The third is a
+# fresh check of the chosen setting and does not enter this sweep.
+SWEEP = {name: STUDIES[name] for name in ("demo", "repeat")}
 LAMBDA_GRID = (0.20, 0.50, 0.85, 1.40, 2.50)
 OUT_PATH = Path(__file__).resolve().parent / "pareto_sweep.json"
 
@@ -64,14 +67,14 @@ def main() -> None:
     }
     tasks = [
         (study, seed, trials, lam)
-        for study, (seed, trials) in STUDIES.items()
+        for study, (seed, trials) in SWEEP.items()
         for lam in LAMBDA_GRID
     ]
-    by_study: dict[str, dict[float, dict[str, float | int]]] = {s: {} for s in STUDIES}
+    by_study: dict[str, dict[float, dict[str, float | int]]] = {s: {} for s in SWEEP}
     with ProcessPoolExecutor(max_workers=5) as pool:
         for study, lam, stats in pool.map(_eval_one, tasks):
             by_study[study][lam] = stats
-            trials = STUDIES[study][1]
+            trials = SWEEP[study][1]
             print(
                 f"{study:6s} lam={lam:.2f} | built={stats['built']:2d}/{trials} "
                 f"damage={stats['damage']:2d}/{trials} acc={stats['accuracy_pct']:5.2f}% "
@@ -79,7 +82,7 @@ def main() -> None:
                 flush=True,
             )
 
-    for study, (seed, trials) in STUDIES.items():
+    for study, (seed, trials) in SWEEP.items():
         results["studies"][study] = {
             "seed": seed,
             "trials": trials,

@@ -1,142 +1,2033 @@
-[
-  {
-    "seed": 845319,
-    "episodes": 128,
-    "distinct_starts": 123,
-    "metrics": {
-      "policy": {
-        "complete": 70,
-        "damage": 29,
-        "accuracy": 89.0625,
-        "exposure": 11.078125,
-        "actions": 5.5390625
-      },
-      "joint_dp": {
-        "complete": 96,
-        "damage": 24,
-        "accuracy": 90.234375,
-        "exposure": 12.8046875,
-        "actions": 5.453125
-      },
-      "sparse": {
-        "complete": 0,
-        "damage": 38,
-        "accuracy": 52.473958333333336,
-        "exposure": 5.796875,
-        "actions": 5.796875
-      },
-      "shaped": {
-        "complete": 0,
-        "damage": 36,
-        "accuracy": 52.083333333333336,
-        "exposure": 6.3046875,
-        "actions": 5.875
-      },
-      "exposure": {
-        "complete": 82,
-        "damage": 41,
-        "accuracy": 86.71875,
-        "exposure": 13.0390625,
-        "actions": 4.6015625
-      },
-      "random": {
-        "complete": 0,
-        "damage": 31,
-        "accuracy": 47.13541666666667,
-        "exposure": 11.9296875,
-        "actions": 6.1640625
-      },
-      "greedy": {
-        "complete": 6,
-        "damage": 17,
-        "accuracy": 68.09895833333333,
-        "exposure": 6.4609375,
-        "actions": 6.4609375
-      },
-      "dose_aware": {
-        "complete": 73,
-        "damage": 33,
-        "accuracy": 89.19270833333333,
-        "exposure": 11.015625,
-        "actions": 5.40625
-      },
-      "planner": {
-        "complete": 79,
-        "damage": 18,
-        "accuracy": 89.19270833333333,
-        "exposure": 11.4453125,
-        "actions": 5.640625
+{
+  "schema_version": "2.0",
+  "backend": "hybrid",
+  "primary_policy": "policy",
+  "primary_policy_name": "Hybrid-Afterstate-FVI",
+  "objective": {
+    "completion": 1.0,
+    "damage": -0.85,
+    "exposure": -0.004,
+    "action": -0.002
+  },
+  "studies": [
+    {
+      "study": "demo",
+      "seed": 845319,
+      "episodes": 128,
+      "distinct_starts": 123,
+      "metrics": {
+        "policy": {
+          "label": "Hybrid-Afterstate-FVI",
+          "complete": 96,
+          "damage": 25,
+          "valid": 128,
+          "unstable": 0,
+          "accuracy": 90.75520833333334,
+          "exposure": 13.2578125,
+          "actions": 5.5625,
+          "mean_J": 0.519828,
+          "lvls": [
+            25,
+            389,
+            298
+          ],
+          "dead_lvls": [
+            24,
+            0,
+            0
+          ],
+          "s0_lvls": [
+            0,
+            5,
+            175
+          ],
+          "s1_lvls": [
+            1,
+            20,
+            76
+          ],
+          "s2_lvls": [
+            0,
+            364,
+            47
+          ],
+          "reversals": 0,
+          "train_overlap_episodes": 73,
+          "novel_episodes": 55,
+          "novel_complete": 39,
+          "novel_damage": 15,
+          "novel_mean_J": 0.414255
+        },
+        "afterstate_pi": {
+          "label": "Hybrid-Afterstate-PI",
+          "complete": 96,
+          "damage": 26,
+          "valid": 128,
+          "unstable": 0,
+          "accuracy": 90.625,
+          "exposure": 13.1015625,
+          "actions": 5.4140625,
+          "mean_J": 0.514109,
+          "lvls": [
+            36,
+            330,
+            327
+          ],
+          "dead_lvls": [
+            19,
+            0,
+            0
+          ],
+          "s0_lvls": [
+            3,
+            2,
+            139
+          ],
+          "s1_lvls": [
+            3,
+            12,
+            90
+          ],
+          "s2_lvls": [
+            11,
+            316,
+            98
+          ],
+          "reversals": 0,
+          "train_overlap_episodes": 123,
+          "novel_episodes": 5,
+          "novel_complete": 3,
+          "novel_damage": 2,
+          "novel_mean_J": 0.2128
+        },
+        "double_fqi": {
+          "label": "Hybrid-MF-DoubleFQI",
+          "complete": 93,
+          "damage": 26,
+          "valid": 128,
+          "unstable": 0,
+          "accuracy": 88.93229166666667,
+          "exposure": 12.5703125,
+          "actions": 5.2890625,
+          "mean_J": 0.493047,
+          "lvls": [
+            47,
+            328,
+            302
+          ],
+          "dead_lvls": [
+            37,
+            0,
+            0
+          ],
+          "s0_lvls": [
+            0,
+            2,
+            118
+          ],
+          "s1_lvls": [
+            3,
+            18,
+            88
+          ],
+          "s2_lvls": [
+            7,
+            308,
+            96
+          ],
+          "reversals": 5,
+          "train_overlap_episodes": 127,
+          "novel_episodes": 1,
+          "novel_complete": 1,
+          "novel_damage": 0,
+          "novel_mean_J": 0.906
+        },
+        "v0_ablation": {
+          "label": "Untrained V=0 ablation",
+          "complete": 11,
+          "damage": 13,
+          "valid": 128,
+          "unstable": 0,
+          "accuracy": 67.1875,
+          "exposure": 8.7890625,
+          "actions": 6.5859375,
+          "mean_J": -0.048719,
+          "lvls": [
+            572,
+            260,
+            11
+          ],
+          "dead_lvls": [
+            250,
+            0,
+            0
+          ],
+          "s0_lvls": [
+            62,
+            260,
+            10
+          ],
+          "s1_lvls": [
+            115,
+            0,
+            1
+          ],
+          "s2_lvls": [
+            145,
+            0,
+            0
+          ],
+          "reversals": 62
+        },
+        "mf_edge_ppo": {
+          "label": "MF-EdgePPO (historical)",
+          "complete": 70,
+          "damage": 29,
+          "valid": 128,
+          "unstable": 0,
+          "accuracy": 89.0625,
+          "exposure": 11.078125,
+          "actions": 5.5390625,
+          "mean_J": 0.298906,
+          "lvls": [
+            0,
+            709,
+            0
+          ],
+          "dead_lvls": [
+            0,
+            69,
+            0
+          ],
+          "s0_lvls": [
+            0,
+            141,
+            0
+          ],
+          "s1_lvls": [
+            0,
+            107,
+            0
+          ],
+          "s2_lvls": [
+            0,
+            392,
+            0
+          ],
+          "reversals": 13
+        },
+        "joint_dp": {
+          "label": "Exact Joint DP",
+          "complete": 96,
+          "damage": 24,
+          "valid": 128,
+          "unstable": 0,
+          "accuracy": 90.234375,
+          "exposure": 12.8046875,
+          "actions": 5.453125,
+          "mean_J": 0.5285,
+          "lvls": [
+            31,
+            393,
+            274
+          ],
+          "dead_lvls": [
+            28,
+            0,
+            0
+          ],
+          "s0_lvls": [
+            2,
+            5,
+            125
+          ],
+          "s1_lvls": [
+            1,
+            31,
+            80
+          ],
+          "s2_lvls": [
+            0,
+            357,
+            69
+          ],
+          "reversals": 0
+        },
+        "exposure": {
+          "label": "Learned exposure",
+          "complete": 82,
+          "damage": 41,
+          "valid": 128,
+          "unstable": 0,
+          "accuracy": 86.71875,
+          "exposure": 13.0390625,
+          "actions": 4.6015625,
+          "mean_J": 0.307,
+          "lvls": [
+            49,
+            0,
+            540
+          ],
+          "dead_lvls": [
+            7,
+            0,
+            16
+          ],
+          "s0_lvls": [
+            8,
+            0,
+            59
+          ],
+          "s1_lvls": [
+            10,
+            0,
+            24
+          ],
+          "s2_lvls": [
+            24,
+            0,
+            441
+          ],
+          "reversals": 0
+        },
+        "sparse": {
+          "label": "Tabular Q (sparse)",
+          "complete": 0,
+          "damage": 38,
+          "valid": 128,
+          "unstable": 0,
+          "accuracy": 52.47395833333333,
+          "exposure": 5.796875,
+          "actions": 5.796875,
+          "mean_J": -0.287125,
+          "lvls": [
+            742,
+            0,
+            0
+          ],
+          "dead_lvls": [
+            449,
+            0,
+            0
+          ],
+          "s0_lvls": [
+            78,
+            0,
+            0
+          ],
+          "s1_lvls": [
+            71,
+            0,
+            0
+          ],
+          "s2_lvls": [
+            144,
+            0,
+            0
+          ],
+          "reversals": 33
+        },
+        "shaped": {
+          "label": "Tabular Q (shaped)",
+          "complete": 0,
+          "damage": 36,
+          "valid": 128,
+          "unstable": 0,
+          "accuracy": 52.083333333333336,
+          "exposure": 6.3046875,
+          "actions": 5.875,
+          "mean_J": -0.276031,
+          "lvls": [
+            717,
+            15,
+            20
+          ],
+          "dead_lvls": [
+            453,
+            3,
+            5
+          ],
+          "s0_lvls": [
+            76,
+            3,
+            5
+          ],
+          "s1_lvls": [
+            62,
+            1,
+            0
+          ],
+          "s2_lvls": [
+            126,
+            8,
+            10
+          ],
+          "reversals": 47
+        },
+        "random": {
+          "label": "Random",
+          "complete": 0,
+          "damage": 31,
+          "valid": 128,
+          "unstable": 0,
+          "accuracy": 47.13541666666667,
+          "exposure": 11.9296875,
+          "actions": 6.1640625,
+          "mean_J": -0.265906,
+          "lvls": [
+            290,
+            260,
+            239
+          ],
+          "dead_lvls": [
+            176,
+            153,
+            148
+          ],
+          "s0_lvls": [
+            40,
+            41,
+            37
+          ],
+          "s1_lvls": [
+            20,
+            14,
+            12
+          ],
+          "s2_lvls": [
+            54,
+            52,
+            42
+          ],
+          "reversals": 28
+        },
+        "greedy": {
+          "label": "Greedy",
+          "complete": 6,
+          "damage": 17,
+          "valid": 128,
+          "unstable": 0,
+          "accuracy": 68.09895833333333,
+          "exposure": 6.4609375,
+          "actions": 6.4609375,
+          "mean_J": -0.104781,
+          "lvls": [
+            827,
+            0,
+            0
+          ],
+          "dead_lvls": [
+            337,
+            0,
+            0
+          ],
+          "s0_lvls": [
+            137,
+            0,
+            0
+          ],
+          "s1_lvls": [
+            151,
+            0,
+            0
+          ],
+          "s2_lvls": [
+            202,
+            0,
+            0
+          ],
+          "reversals": 0
+        },
+        "dose_aware": {
+          "label": "Dose-aware",
+          "complete": 73,
+          "damage": 33,
+          "valid": 128,
+          "unstable": 0,
+          "accuracy": 89.19270833333331,
+          "exposure": 11.015625,
+          "actions": 5.40625,
+          "mean_J": 0.296297,
+          "lvls": [
+            0,
+            666,
+            26
+          ],
+          "dead_lvls": [
+            0,
+            46,
+            1
+          ],
+          "s0_lvls": [
+            0,
+            122,
+            8
+          ],
+          "s1_lvls": [
+            0,
+            105,
+            4
+          ],
+          "s2_lvls": [
+            0,
+            393,
+            13
+          ],
+          "reversals": 0
+        },
+        "planner": {
+          "label": "Upstream risk planner",
+          "complete": 79,
+          "damage": 18,
+          "valid": 128,
+          "unstable": 0,
+          "accuracy": 89.19270833333334,
+          "exposure": 11.4453125,
+          "actions": 5.640625,
+          "mean_J": 0.440594,
+          "lvls": [
+            6,
+            689,
+            27
+          ],
+          "dead_lvls": [
+            0,
+            72,
+            0
+          ],
+          "s0_lvls": [
+            0,
+            150,
+            8
+          ],
+          "s1_lvls": [
+            1,
+            92,
+            3
+          ],
+          "s2_lvls": [
+            5,
+            375,
+            16
+          ],
+          "reversals": 0
+        }
+      }
+    },
+    {
+      "study": "repeat",
+      "seed": 3182026,
+      "episodes": 64,
+      "distinct_starts": 64,
+      "metrics": {
+        "policy": {
+          "label": "Hybrid-Afterstate-FVI",
+          "complete": 46,
+          "damage": 10,
+          "valid": 64,
+          "unstable": 0,
+          "accuracy": 91.14583333333334,
+          "exposure": 13.328125,
+          "actions": 5.703125,
+          "mean_J": 0.521219,
+          "lvls": [
+            16,
+            210,
+            139
+          ],
+          "dead_lvls": [
+            16,
+            0,
+            0
+          ],
+          "s0_lvls": [
+            0,
+            0,
+            76
+          ],
+          "s1_lvls": [
+            0,
+            8,
+            44
+          ],
+          "s2_lvls": [
+            0,
+            202,
+            19
+          ],
+          "reversals": 0,
+          "train_overlap_episodes": 37,
+          "novel_episodes": 27,
+          "novel_complete": 20,
+          "novel_damage": 3,
+          "novel_mean_J": 0.581407
+        },
+        "afterstate_pi": {
+          "label": "Hybrid-Afterstate-PI",
+          "complete": 44,
+          "damage": 12,
+          "valid": 64,
+          "unstable": 0,
+          "accuracy": 89.58333333333334,
+          "exposure": 13.09375,
+          "actions": 5.40625,
+          "mean_J": 0.464938,
+          "lvls": [
+            15,
+            170,
+            161
+          ],
+          "dead_lvls": [
+            13,
+            0,
+            0
+          ],
+          "s0_lvls": [
+            0,
+            0,
+            58
+          ],
+          "s1_lvls": [
+            0,
+            4,
+            46
+          ],
+          "s2_lvls": [
+            2,
+            166,
+            57
+          ],
+          "reversals": 0,
+          "train_overlap_episodes": 59,
+          "novel_episodes": 5,
+          "novel_complete": 3,
+          "novel_damage": 1,
+          "novel_mean_J": 0.3676
+        },
+        "double_fqi": {
+          "label": "Hybrid-MF-DoubleFQI",
+          "complete": 45,
+          "damage": 14,
+          "valid": 64,
+          "unstable": 0,
+          "accuracy": 91.14583333333333,
+          "exposure": 13.453125,
+          "actions": 5.484375,
+          "mean_J": 0.452406,
+          "lvls": [
+            8,
+            176,
+            167
+          ],
+          "dead_lvls": [
+            7,
+            0,
+            0
+          ],
+          "s0_lvls": [
+            0,
+            0,
+            74
+          ],
+          "s1_lvls": [
+            0,
+            9,
+            43
+          ],
+          "s2_lvls": [
+            1,
+            167,
+            50
+          ],
+          "reversals": 1,
+          "train_overlap_episodes": 64,
+          "novel_episodes": 0,
+          "novel_complete": 0,
+          "novel_damage": 0,
+          "novel_mean_J": null
+        },
+        "v0_ablation": {
+          "label": "Untrained V=0 ablation",
+          "complete": 12,
+          "damage": 5,
+          "valid": 64,
+          "unstable": 0,
+          "accuracy": 71.09375,
+          "exposure": 9.25,
+          "actions": 6.78125,
+          "mean_J": 0.070531,
+          "lvls": [
+            288,
+            134,
+            12
+          ],
+          "dead_lvls": [
+            113,
+            0,
+            0
+          ],
+          "s0_lvls": [
+            34,
+            134,
+            11
+          ],
+          "s1_lvls": [
+            72,
+            0,
+            1
+          ],
+          "s2_lvls": [
+            69,
+            0,
+            0
+          ],
+          "reversals": 20
+        },
+        "mf_edge_ppo": {
+          "label": "MF-EdgePPO (historical)",
+          "complete": 37,
+          "damage": 9,
+          "valid": 64,
+          "unstable": 0,
+          "accuracy": 91.92708333333334,
+          "exposure": 11.5625,
+          "actions": 5.78125,
+          "mean_J": 0.400781,
+          "lvls": [
+            0,
+            370,
+            0
+          ],
+          "dead_lvls": [
+            0,
+            47,
+            0
+          ],
+          "s0_lvls": [
+            0,
+            55,
+            0
+          ],
+          "s1_lvls": [
+            0,
+            54,
+            0
+          ],
+          "s2_lvls": [
+            0,
+            214,
+            0
+          ],
+          "reversals": 5
+        },
+        "joint_dp": {
+          "label": "Exact Joint DP",
+          "complete": 48,
+          "damage": 10,
+          "valid": 64,
+          "unstable": 0,
+          "accuracy": 92.44791666666667,
+          "exposure": 12.8125,
+          "actions": 5.515625,
+          "mean_J": 0.554906,
+          "lvls": [
+            13,
+            213,
+            127
+          ],
+          "dead_lvls": [
+            13,
+            0,
+            0
+          ],
+          "s0_lvls": [
+            0,
+            0,
+            60
+          ],
+          "s1_lvls": [
+            0,
+            17,
+            42
+          ],
+          "s2_lvls": [
+            0,
+            196,
+            25
+          ],
+          "reversals": 0
+        },
+        "exposure": {
+          "label": "Learned exposure",
+          "complete": 47,
+          "damage": 16,
+          "valid": 64,
+          "unstable": 0,
+          "accuracy": 90.625,
+          "exposure": 13.75,
+          "actions": 4.75,
+          "mean_J": 0.457375,
+          "lvls": [
+            16,
+            0,
+            288
+          ],
+          "dead_lvls": [
+            2,
+            0,
+            2
+          ],
+          "s0_lvls": [
+            3,
+            0,
+            34
+          ],
+          "s1_lvls": [
+            3,
+            0,
+            8
+          ],
+          "s2_lvls": [
+            8,
+            0,
+            244
+          ],
+          "reversals": 0
+        },
+        "sparse": {
+          "label": "Tabular Q (sparse)",
+          "complete": 0,
+          "damage": 20,
+          "valid": 64,
+          "unstable": 0,
+          "accuracy": 53.90625,
+          "exposure": 5.84375,
+          "actions": 5.84375,
+          "mean_J": -0.300687,
+          "lvls": [
+            374,
+            0,
+            0
+          ],
+          "dead_lvls": [
+            222,
+            0,
+            0
+          ],
+          "s0_lvls": [
+            49,
+            0,
+            0
+          ],
+          "s1_lvls": [
+            36,
+            0,
+            0
+          ],
+          "s2_lvls": [
+            67,
+            0,
+            0
+          ],
+          "reversals": 16
+        },
+        "shaped": {
+          "label": "Tabular Q (shaped)",
+          "complete": 0,
+          "damage": 20,
+          "valid": 64,
+          "unstable": 0,
+          "accuracy": 53.645833333333336,
+          "exposure": 6.546875,
+          "actions": 5.90625,
+          "mean_J": -0.303625,
+          "lvls": [
+            350,
+            15,
+            13
+          ],
+          "dead_lvls": [
+            218,
+            10,
+            1
+          ],
+          "s0_lvls": [
+            43,
+            1,
+            5
+          ],
+          "s1_lvls": [
+            30,
+            0,
+            0
+          ],
+          "s2_lvls": [
+            59,
+            4,
+            7
+          ],
+          "reversals": 32
+        },
+        "random": {
+          "label": "Random",
+          "complete": 0,
+          "damage": 11,
+          "valid": 64,
+          "unstable": 0,
+          "accuracy": 48.177083333333336,
+          "exposure": 12.703125,
+          "actions": 6.453125,
+          "mean_J": -0.209812,
+          "lvls": [
+            149,
+            128,
+            136
+          ],
+          "dead_lvls": [
+            90,
+            78,
+            90
+          ],
+          "s0_lvls": [
+            22,
+            13,
+            22
+          ],
+          "s1_lvls": [
+            11,
+            8,
+            2
+          ],
+          "s2_lvls": [
+            26,
+            29,
+            22
+          ],
+          "reversals": 24
+        },
+        "greedy": {
+          "label": "Greedy",
+          "complete": 4,
+          "damage": 11,
+          "valid": 64,
+          "unstable": 0,
+          "accuracy": 70.3125,
+          "exposure": 6.375,
+          "actions": 6.375,
+          "mean_J": -0.121844,
+          "lvls": [
+            408,
+            0,
+            0
+          ],
+          "dead_lvls": [
+            139,
+            0,
+            0
+          ],
+          "s0_lvls": [
+            92,
+            0,
+            0
+          ],
+          "s1_lvls": [
+            84,
+            0,
+            0
+          ],
+          "s2_lvls": [
+            93,
+            0,
+            0
+          ],
+          "reversals": 0
+        },
+        "dose_aware": {
+          "label": "Dose-aware",
+          "complete": 39,
+          "damage": 10,
+          "valid": 64,
+          "unstable": 0,
+          "accuracy": 92.1875,
+          "exposure": 11.671875,
+          "actions": 5.78125,
+          "mean_J": 0.418312,
+          "lvls": [
+            0,
+            363,
+            7
+          ],
+          "dead_lvls": [
+            0,
+            30,
+            1
+          ],
+          "s0_lvls": [
+            0,
+            59,
+            3
+          ],
+          "s1_lvls": [
+            0,
+            54,
+            0
+          ],
+          "s2_lvls": [
+            0,
+            220,
+            3
+          ],
+          "reversals": 0
+        },
+        "planner": {
+          "label": "Upstream risk planner",
+          "complete": 41,
+          "damage": 7,
+          "valid": 64,
+          "unstable": 0,
+          "accuracy": 92.1875,
+          "exposure": 12.015625,
+          "actions": 5.890625,
+          "mean_J": 0.487812,
+          "lvls": [
+            1,
+            360,
+            16
+          ],
+          "dead_lvls": [
+            0,
+            42,
+            0
+          ],
+          "s0_lvls": [
+            0,
+            67,
+            5
+          ],
+          "s1_lvls": [
+            0,
+            47,
+            1
+          ],
+          "s2_lvls": [
+            1,
+            204,
+            10
+          ],
+          "reversals": 0
+        }
+      }
+    },
+    {
+      "study": "unseen",
+      "seed": 20261218,
+      "episodes": 128,
+      "distinct_starts": 126,
+      "metrics": {
+        "policy": {
+          "label": "Hybrid-Afterstate-FVI",
+          "complete": 95,
+          "damage": 22,
+          "valid": 128,
+          "unstable": 0,
+          "accuracy": 91.015625,
+          "exposure": 13.40625,
+          "actions": 5.6171875,
+          "mean_J": 0.531234,
+          "lvls": [
+            26,
+            389,
+            304
+          ],
+          "dead_lvls": [
+            25,
+            0,
+            0
+          ],
+          "s0_lvls": [
+            0,
+            4,
+            179
+          ],
+          "s1_lvls": [
+            1,
+            17,
+            78
+          ],
+          "s2_lvls": [
+            0,
+            368,
+            47
+          ],
+          "reversals": 2,
+          "train_overlap_episodes": 82,
+          "novel_episodes": 46,
+          "novel_complete": 37,
+          "novel_damage": 6,
+          "novel_mean_J": 0.629
+        },
+        "afterstate_pi": {
+          "label": "Hybrid-Afterstate-PI",
+          "complete": 90,
+          "damage": 23,
+          "valid": 128,
+          "unstable": 0,
+          "accuracy": 90.234375,
+          "exposure": 13.125,
+          "actions": 5.5078125,
+          "mean_J": 0.486875,
+          "lvls": [
+            62,
+            311,
+            332
+          ],
+          "dead_lvls": [
+            35,
+            0,
+            0
+          ],
+          "s0_lvls": [
+            4,
+            2,
+            132
+          ],
+          "s1_lvls": [
+            7,
+            9,
+            79
+          ],
+          "s2_lvls": [
+            16,
+            300,
+            121
+          ],
+          "reversals": 2,
+          "train_overlap_episodes": 123,
+          "novel_episodes": 5,
+          "novel_complete": 5,
+          "novel_damage": 0,
+          "novel_mean_J": 0.9312
+        },
+        "double_fqi": {
+          "label": "Hybrid-MF-DoubleFQI",
+          "complete": 91,
+          "damage": 26,
+          "valid": 128,
+          "unstable": 0,
+          "accuracy": 89.19270833333333,
+          "exposure": 13.0078125,
+          "actions": 5.4296875,
+          "mean_J": 0.475391,
+          "lvls": [
+            43,
+            334,
+            318
+          ],
+          "dead_lvls": [
+            34,
+            0,
+            0
+          ],
+          "s0_lvls": [
+            2,
+            1,
+            151
+          ],
+          "s1_lvls": [
+            1,
+            13,
+            64
+          ],
+          "s2_lvls": [
+            6,
+            320,
+            103
+          ],
+          "reversals": 3,
+          "train_overlap_episodes": 128,
+          "novel_episodes": 0,
+          "novel_complete": 0,
+          "novel_damage": 0,
+          "novel_mean_J": null
+        },
+        "v0_ablation": {
+          "label": "Untrained V=0 ablation",
+          "complete": 11,
+          "damage": 12,
+          "valid": 128,
+          "unstable": 0,
+          "accuracy": 64.58333333333334,
+          "exposure": 8.9296875,
+          "actions": 6.671875,
+          "mean_J": -0.042813,
+          "lvls": [
+            577,
+            265,
+            12
+          ],
+          "dead_lvls": [
+            266,
+            0,
+            0
+          ],
+          "s0_lvls": [
+            58,
+            265,
+            12
+          ],
+          "s1_lvls": [
+            115,
+            0,
+            0
+          ],
+          "s2_lvls": [
+            138,
+            0,
+            0
+          ],
+          "reversals": 52
+        },
+        "mf_edge_ppo": {
+          "label": "MF-EdgePPO (historical)",
+          "complete": 69,
+          "damage": 25,
+          "valid": 128,
+          "unstable": 0,
+          "accuracy": 89.97395833333334,
+          "exposure": 11.609375,
+          "actions": 5.8046875,
+          "mean_J": 0.315,
+          "lvls": [
+            0,
+            743,
+            0
+          ],
+          "dead_lvls": [
+            0,
+            84,
+            0
+          ],
+          "s0_lvls": [
+            0,
+            150,
+            0
+          ],
+          "s1_lvls": [
+            0,
+            105,
+            0
+          ],
+          "s2_lvls": [
+            0,
+            404,
+            0
+          ],
+          "reversals": 22
+        },
+        "joint_dp": {
+          "label": "Exact Joint DP",
+          "complete": 96,
+          "damage": 24,
+          "valid": 128,
+          "unstable": 0,
+          "accuracy": 91.92708333333333,
+          "exposure": 13.390625,
+          "actions": 5.578125,
+          "mean_J": 0.525906,
+          "lvls": [
+            19,
+            390,
+            305
+          ],
+          "dead_lvls": [
+            18,
+            0,
+            0
+          ],
+          "s0_lvls": [
+            1,
+            3,
+            151
+          ],
+          "s1_lvls": [
+            0,
+            37,
+            70
+          ],
+          "s2_lvls": [
+            0,
+            350,
+            84
+          ],
+          "reversals": 0
+        },
+        "exposure": {
+          "label": "Learned exposure",
+          "complete": 84,
+          "damage": 40,
+          "valid": 128,
+          "unstable": 0,
+          "accuracy": 88.02083333333334,
+          "exposure": 13.234375,
+          "actions": 4.703125,
+          "mean_J": 0.328281,
+          "lvls": [
+            56,
+            0,
+            546
+          ],
+          "dead_lvls": [
+            9,
+            0,
+            9
+          ],
+          "s0_lvls": [
+            13,
+            0,
+            51
+          ],
+          "s1_lvls": [
+            11,
+            0,
+            7
+          ],
+          "s2_lvls": [
+            23,
+            0,
+            479
+          ],
+          "reversals": 0
+        },
+        "sparse": {
+          "label": "Tabular Q (sparse)",
+          "complete": 0,
+          "damage": 33,
+          "valid": 128,
+          "unstable": 0,
+          "accuracy": 49.73958333333334,
+          "exposure": 6.1015625,
+          "actions": 6.1015625,
+          "mean_J": -0.25575,
+          "lvls": [
+            781,
+            0,
+            0
+          ],
+          "dead_lvls": [
+            467,
+            0,
+            0
+          ],
+          "s0_lvls": [
+            99,
+            0,
+            0
+          ],
+          "s1_lvls": [
+            78,
+            0,
+            0
+          ],
+          "s2_lvls": [
+            137,
+            0,
+            0
+          ],
+          "reversals": 27
+        },
+        "shaped": {
+          "label": "Tabular Q (shaped)",
+          "complete": 0,
+          "damage": 33,
+          "valid": 128,
+          "unstable": 0,
+          "accuracy": 49.479166666666664,
+          "exposure": 6.5546875,
+          "actions": 6.046875,
+          "mean_J": -0.257453,
+          "lvls": [
+            723,
+            37,
+            14
+          ],
+          "dead_lvls": [
+            451,
+            13,
+            4
+          ],
+          "s0_lvls": [
+            88,
+            8,
+            3
+          ],
+          "s1_lvls": [
+            65,
+            3,
+            0
+          ],
+          "s2_lvls": [
+            119,
+            13,
+            7
+          ],
+          "reversals": 41
+        },
+        "random": {
+          "label": "Random",
+          "complete": 0,
+          "damage": 30,
+          "valid": 128,
+          "unstable": 0,
+          "accuracy": 45.3125,
+          "exposure": 12.265625,
+          "actions": 6.25,
+          "mean_J": -0.260781,
+          "lvls": [
+            289,
+            252,
+            259
+          ],
+          "dead_lvls": [
+            174,
+            155,
+            156
+          ],
+          "s0_lvls": [
+            49,
+            46,
+            39
+          ],
+          "s1_lvls": [
+            16,
+            10,
+            10
+          ],
+          "s2_lvls": [
+            50,
+            41,
+            54
+          ],
+          "reversals": 32
+        },
+        "greedy": {
+          "label": "Greedy",
+          "complete": 2,
+          "damage": 23,
+          "valid": 128,
+          "unstable": 0,
+          "accuracy": 64.58333333333334,
+          "exposure": 6.328125,
+          "actions": 6.328125,
+          "mean_J": -0.175078,
+          "lvls": [
+            810,
+            0,
+            0
+          ],
+          "dead_lvls": [
+            342,
+            0,
+            0
+          ],
+          "s0_lvls": [
+            144,
+            0,
+            0
+          ],
+          "s1_lvls": [
+            132,
+            0,
+            0
+          ],
+          "s2_lvls": [
+            192,
+            0,
+            0
+          ],
+          "reversals": 0
+        },
+        "dose_aware": {
+          "label": "Dose-aware",
+          "complete": 77,
+          "damage": 25,
+          "valid": 128,
+          "unstable": 0,
+          "accuracy": 89.97395833333334,
+          "exposure": 11.53125,
+          "actions": 5.671875,
+          "mean_J": 0.378078,
+          "lvls": [
+            0,
+            702,
+            24
+          ],
+          "dead_lvls": [
+            0,
+            57,
+            2
+          ],
+          "s0_lvls": [
+            0,
+            136,
+            6
+          ],
+          "s1_lvls": [
+            0,
+            98,
+            4
+          ],
+          "s2_lvls": [
+            0,
+            411,
+            12
+          ],
+          "reversals": 0
+        },
+        "planner": {
+          "label": "Upstream risk planner",
+          "complete": 73,
+          "damage": 16,
+          "valid": 128,
+          "unstable": 0,
+          "accuracy": 88.28125,
+          "exposure": 11.65625,
+          "actions": 5.859375,
+          "mean_J": 0.405719,
+          "lvls": [
+            31,
+            696,
+            23
+          ],
+          "dead_lvls": [
+            7,
+            99,
+            0
+          ],
+          "s0_lvls": [
+            4,
+            147,
+            3
+          ],
+          "s1_lvls": [
+            8,
+            89,
+            4
+          ],
+          "s2_lvls": [
+            12,
+            361,
+            16
+          ],
+          "reversals": 0
+        }
       }
     }
-  },
-  {
-    "seed": 3182026,
-    "episodes": 64,
-    "distinct_starts": 64,
+  ],
+  "pooled_320": {
+    "episodes": 320,
+    "distinct_starts": 297,
+    "studies": [
+      "demo",
+      "repeat",
+      "unseen"
+    ],
     "metrics": {
       "policy": {
-        "complete": 37,
-        "damage": 9,
-        "accuracy": 91.92708333333333,
-        "exposure": 11.5625,
-        "actions": 5.78125
+        "label": "Hybrid-Afterstate-FVI",
+        "complete": 237,
+        "damage": 57,
+        "valid": 320,
+        "unstable": 0,
+        "accuracy": 90.9375,
+        "exposure": 13.33125,
+        "actions": 5.6125,
+        "mean_J": 0.524669,
+        "lvls": [
+          67,
+          988,
+          741
+        ],
+        "dead_lvls": [
+          65,
+          0,
+          0
+        ],
+        "s0_lvls": [
+          0,
+          9,
+          430
+        ],
+        "s1_lvls": [
+          2,
+          45,
+          198
+        ],
+        "s2_lvls": [
+          0,
+          934,
+          113
+        ],
+        "reversals": 2,
+        "train_overlap_episodes": 192,
+        "novel_episodes": 128,
+        "novel_complete": 96,
+        "novel_damage": 24,
+        "novel_mean_J": 0.526687
+      },
+      "afterstate_pi": {
+        "label": "Hybrid-Afterstate-PI",
+        "complete": 230,
+        "damage": 61,
+        "valid": 320,
+        "unstable": 0,
+        "accuracy": 90.26041666666666,
+        "exposure": 13.109375,
+        "actions": 5.45,
+        "mean_J": 0.493381,
+        "lvls": [
+          113,
+          811,
+          820
+        ],
+        "dead_lvls": [
+          67,
+          0,
+          0
+        ],
+        "s0_lvls": [
+          7,
+          4,
+          329
+        ],
+        "s1_lvls": [
+          10,
+          25,
+          215
+        ],
+        "s2_lvls": [
+          29,
+          782,
+          276
+        ],
+        "reversals": 2,
+        "train_overlap_episodes": 305,
+        "novel_episodes": 15,
+        "novel_complete": 11,
+        "novel_damage": 3,
+        "novel_mean_J": 0.503867
+      },
+      "double_fqi": {
+        "label": "Hybrid-MF-DoubleFQI",
+        "complete": 229,
+        "damage": 66,
+        "valid": 320,
+        "unstable": 0,
+        "accuracy": 89.47916666666667,
+        "exposure": 12.921875,
+        "actions": 5.384375,
+        "mean_J": 0.477856,
+        "lvls": [
+          98,
+          838,
+          787
+        ],
+        "dead_lvls": [
+          78,
+          0,
+          0
+        ],
+        "s0_lvls": [
+          2,
+          3,
+          343
+        ],
+        "s1_lvls": [
+          4,
+          40,
+          195
+        ],
+        "s2_lvls": [
+          14,
+          795,
+          249
+        ],
+        "reversals": 9,
+        "train_overlap_episodes": 319,
+        "novel_episodes": 1,
+        "novel_complete": 1,
+        "novel_damage": 0,
+        "novel_mean_J": 0.906
+      },
+      "v0_ablation": {
+        "label": "Untrained V=0 ablation",
+        "complete": 34,
+        "damage": 30,
+        "valid": 320,
+        "unstable": 0,
+        "accuracy": 66.92708333333333,
+        "exposure": 8.9375,
+        "actions": 6.659375,
+        "mean_J": -0.022506,
+        "lvls": [
+          1437,
+          659,
+          35
+        ],
+        "dead_lvls": [
+          629,
+          0,
+          0
+        ],
+        "s0_lvls": [
+          154,
+          659,
+          33
+        ],
+        "s1_lvls": [
+          302,
+          0,
+          2
+        ],
+        "s2_lvls": [
+          352,
+          0,
+          0
+        ],
+        "reversals": 134
+      },
+      "mf_edge_ppo": {
+        "label": "MF-EdgePPO (historical)",
+        "complete": 176,
+        "damage": 63,
+        "valid": 320,
+        "unstable": 0,
+        "accuracy": 90.0,
+        "exposure": 11.3875,
+        "actions": 5.69375,
+        "mean_J": 0.325719,
+        "lvls": [
+          0,
+          1822,
+          0
+        ],
+        "dead_lvls": [
+          0,
+          200,
+          0
+        ],
+        "s0_lvls": [
+          0,
+          346,
+          0
+        ],
+        "s1_lvls": [
+          0,
+          266,
+          0
+        ],
+        "s2_lvls": [
+          0,
+          1010,
+          0
+        ],
+        "reversals": 40
       },
       "joint_dp": {
-        "complete": 48,
-        "damage": 10,
-        "accuracy": 92.44791666666667,
-        "exposure": 12.8125,
-        "actions": 5.515625
-      },
-      "sparse": {
-        "complete": 0,
-        "damage": 20,
-        "accuracy": 53.90625,
-        "exposure": 5.84375,
-        "actions": 5.84375
-      },
-      "shaped": {
-        "complete": 0,
-        "damage": 20,
-        "accuracy": 53.645833333333336,
-        "exposure": 6.546875,
-        "actions": 5.90625
+        "label": "Exact Joint DP",
+        "complete": 240,
+        "damage": 58,
+        "valid": 320,
+        "unstable": 0,
+        "accuracy": 91.35416666666667,
+        "exposure": 13.040625,
+        "actions": 5.515625,
+        "mean_J": 0.532744,
+        "lvls": [
+          63,
+          996,
+          706
+        ],
+        "dead_lvls": [
+          59,
+          0,
+          0
+        ],
+        "s0_lvls": [
+          3,
+          8,
+          336
+        ],
+        "s1_lvls": [
+          1,
+          85,
+          192
+        ],
+        "s2_lvls": [
+          0,
+          903,
+          178
+        ],
+        "reversals": 0
       },
       "exposure": {
-        "complete": 47,
-        "damage": 16,
-        "accuracy": 90.625,
-        "exposure": 13.75,
-        "actions": 4.75
+        "label": "Learned exposure",
+        "complete": 213,
+        "damage": 97,
+        "valid": 320,
+        "unstable": 0,
+        "accuracy": 88.02083333333334,
+        "exposure": 13.259375,
+        "actions": 4.671875,
+        "mean_J": 0.345587,
+        "lvls": [
+          121,
+          0,
+          1374
+        ],
+        "dead_lvls": [
+          18,
+          0,
+          27
+        ],
+        "s0_lvls": [
+          24,
+          0,
+          144
+        ],
+        "s1_lvls": [
+          24,
+          0,
+          39
+        ],
+        "s2_lvls": [
+          55,
+          0,
+          1164
+        ],
+        "reversals": 0
+      },
+      "sparse": {
+        "label": "Tabular Q (sparse)",
+        "complete": 0,
+        "damage": 91,
+        "valid": 320,
+        "unstable": 0,
+        "accuracy": 51.66666666666667,
+        "exposure": 5.928125,
+        "actions": 5.928125,
+        "mean_J": -0.277287,
+        "lvls": [
+          1897,
+          0,
+          0
+        ],
+        "dead_lvls": [
+          1138,
+          0,
+          0
+        ],
+        "s0_lvls": [
+          226,
+          0,
+          0
+        ],
+        "s1_lvls": [
+          185,
+          0,
+          0
+        ],
+        "s2_lvls": [
+          348,
+          0,
+          0
+        ],
+        "reversals": 76
+      },
+      "shaped": {
+        "label": "Tabular Q (shaped)",
+        "complete": 0,
+        "damage": 89,
+        "valid": 320,
+        "unstable": 0,
+        "accuracy": 51.35416666666667,
+        "exposure": 6.453125,
+        "actions": 5.95,
+        "mean_J": -0.274119,
+        "lvls": [
+          1790,
+          67,
+          47
+        ],
+        "dead_lvls": [
+          1122,
+          26,
+          10
+        ],
+        "s0_lvls": [
+          207,
+          12,
+          13
+        ],
+        "s1_lvls": [
+          157,
+          4,
+          0
+        ],
+        "s2_lvls": [
+          304,
+          25,
+          24
+        ],
+        "reversals": 120
       },
       "random": {
+        "label": "Random",
         "complete": 0,
-        "damage": 11,
-        "accuracy": 48.177083333333336,
-        "exposure": 12.703125,
-        "actions": 6.453125
+        "damage": 72,
+        "valid": 320,
+        "unstable": 0,
+        "accuracy": 46.614583333333336,
+        "exposure": 12.21875,
+        "actions": 6.25625,
+        "mean_J": -0.252637,
+        "lvls": [
+          728,
+          640,
+          634
+        ],
+        "dead_lvls": [
+          440,
+          386,
+          394
+        ],
+        "s0_lvls": [
+          111,
+          100,
+          98
+        ],
+        "s1_lvls": [
+          47,
+          32,
+          24
+        ],
+        "s2_lvls": [
+          130,
+          122,
+          118
+        ],
+        "reversals": 84
       },
       "greedy": {
-        "complete": 4,
-        "damage": 11,
-        "accuracy": 70.3125,
-        "exposure": 6.375,
-        "actions": 6.375
+        "label": "Greedy",
+        "complete": 12,
+        "damage": 51,
+        "valid": 320,
+        "unstable": 0,
+        "accuracy": 67.13541666666667,
+        "exposure": 6.390625,
+        "actions": 6.390625,
+        "mean_J": -0.136313,
+        "lvls": [
+          2045,
+          0,
+          0
+        ],
+        "dead_lvls": [
+          818,
+          0,
+          0
+        ],
+        "s0_lvls": [
+          373,
+          0,
+          0
+        ],
+        "s1_lvls": [
+          367,
+          0,
+          0
+        ],
+        "s2_lvls": [
+          487,
+          0,
+          0
+        ],
+        "reversals": 0
       },
       "dose_aware": {
-        "complete": 39,
-        "damage": 10,
-        "accuracy": 92.1875,
-        "exposure": 11.671875,
-        "actions": 5.78125
+        "label": "Dose-aware",
+        "complete": 189,
+        "damage": 68,
+        "valid": 320,
+        "unstable": 0,
+        "accuracy": 90.10416666666667,
+        "exposure": 11.353125,
+        "actions": 5.5875,
+        "mean_J": 0.353412,
+        "lvls": [
+          0,
+          1731,
+          57
+        ],
+        "dead_lvls": [
+          0,
+          133,
+          4
+        ],
+        "s0_lvls": [
+          0,
+          317,
+          17
+        ],
+        "s1_lvls": [
+          0,
+          257,
+          8
+        ],
+        "s2_lvls": [
+          0,
+          1024,
+          28
+        ],
+        "reversals": 0
       },
       "planner": {
-        "complete": 41,
-        "damage": 7,
-        "accuracy": 92.1875,
-        "exposure": 12.015625,
-        "actions": 5.890625
+        "label": "Upstream risk planner",
+        "complete": 193,
+        "damage": 41,
+        "valid": 320,
+        "unstable": 0,
+        "accuracy": 89.42708333333334,
+        "exposure": 11.64375,
+        "actions": 5.778125,
+        "mean_J": 0.436088,
+        "lvls": [
+          38,
+          1745,
+          66
+        ],
+        "dead_lvls": [
+          7,
+          213,
+          0
+        ],
+        "s0_lvls": [
+          4,
+          364,
+          16
+        ],
+        "s1_lvls": [
+          9,
+          228,
+          8
+        ],
+        "s2_lvls": [
+          18,
+          940,
+          42
+        ],
+        "reversals": 0
       }
     }
   }
-]
+}

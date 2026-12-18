@@ -1,37 +1,58 @@
-# Training and selection of the silicon placement policy
+# Training and selection of the silicon placement policies
 
-The PPO policy, the three short control fits and the joint planner are different experiments. The PPO policy learned a choice over legal exchanges and exposure levels. The supplied exposure learner chose only the exposure, leaving placement to a greedy rule. The joint planner used the given transition probabilities directly. A comparison between those controllers changes the available decisions along with the method.
+This repository compares three new hybrid-trained reinforcement learning controllers (`Hybrid-Afterstate-FVI`, `Hybrid-Afterstate-PI`, and `Hybrid-MF-DoubleFQI`) alongside an untrained value ablation (`V = 0`), the historical `MF-EdgePPO` checkpoint, the exact finite-horizon joint planner (`ExactJointDPController`), three short starter controls (`exposure`, `sparse`, `shaped`), and four upstream baselines (`random`, `greedy`, `dose_aware`, `planner`).
 
-## Training resources
+All learned controllers train strictly through `env.reset()` and `env.step()` on `FabricationEnv(TARGET, BUDGET, backend="hybrid")`, where every proposed swap runs four 0.25 fs JAX-MD steps with Tersoff forces before site-occupancy and bond-topology checks.
 
-The December 16 run used the hybrid AtomFab environment with JAX on CPU, CUDA disabled and one PyTorch thread per fit. Six processes ran the two longer budgets and three seeds concurrently. The seed 17 fit at 196,608 interactions recorded 4,050.46 seconds of elapsed time including development checks. This is the duration of one job in that pool. The original timing file does not identify a processor model or give peak memory. The [separate CPU replay](METHODS.md#offline-replay-on-december-17-2026) gives its own measurements.
+## Primary hybrid RL suite (December 17, 2026)
 
-The archived environment uses Python 3.12.12, AtomFab Gym 0.6.3 at revision 28e3492, PyTorch 2.15.0, NumPy 2.5.5, SciPy 1.18.1, Gymnasium 1.4.0, ASE 3.30.0, JAX 0.8.3 and JAX-MD 0.2.29. Training uses a single-precision network and double-precision molecular dynamics. The selected run sent 168,586 exchanges through the stability check. None triggered an instability rejection. Damage is a separate simulator event.
+### Shared objective and state representation
 
-## Optimizer and policy
+All three new hybrid RL controllers optimize the same per-step fabrication objective ($\lambda_{\text{dmg}} = 0.85$, $\lambda_{\text{exp}} = 0.004$, $\lambda_{\text{act}} = 0.002$):
 
-The [actor](edge_policy.py) scores legal commands using local features, the other moves of the same atom and the moves of all atoms. Training adds a value head. The exported actor has 22,337 parameters. The checkpoint omits the optimizer and critic. It supports inference, while a new fit starts from initialization.
+$$r_t = \mathbf{1}[\text{complete}] - 0.85\,\mathbf{1}[\text{damage or unstable}] - 0.004\,\text{exposure}_t - 0.002.$$
 
-In the largest fit, PPO collected 1,024 transitions per update, standardized advantages and used minibatches of 256. Updates ran for up to four epochs with a clipping range of 0.15, discount 1, advantage decay 0.95 and a target KL divergence of 0.02. Adam used epsilon 0.00001 and a cosine schedule from 0.0003 toward 0.000045. The entropy coefficient declined linearly from 0.015 toward 0.002. The smooth L1 loss for the value estimate had a breakpoint of 0.2 and an effective weight of 0.25. The gradient norm limit was 0.5.
+The target is the 6-silicon hexagon at sites `(22, 23, 37, 38, 39, 40)` on a 5 × 4 periodic graphene sheet (`protected = (2, 3)`, `sensitive = (16, 21)`, `displacement = 5`, `actions = 7`, `exposure = 24`). Every controller reads only public observation fields (`si_at_site`, `target_si`, `protected`, `atom_at_site`, `neighbors`, `budget`, `site_rates`, `action_mask`).
 
-## Why seed 17
+- **`Hybrid-Afterstate-FVI` (primary submitted policy, `checkpoints/hybrid_afterstate_fvi.json`):** Learns a compact value table $V[a, D, b]$ indexed by remaining actions $a \in \{1,\dots,7\}$, exact minimum matching distance $D \in \{1,\dots,a\}$, and a sensitive-detour indicator $b = \mathbf{1}[D_w > D]$. It collects 2,048 hybrid episodes (`10,946` steps, `9,818` relaxed MD swaps, `0` instabilities, `1,253` distinct starts, seed base `710_000`) and performs a single backward fitted Bellman pass over up to 400 hybrid-visited states per $(a, D, b)$ bucket (`4.30 s` fit time). At inference it evaluates 1-step expectations using the public `obs["site_rates"]` table (the same public rate table used by upstream `dose_aware` and `planner`) without graph enumeration or multi-step tree search.
+- **`Hybrid-Afterstate-PI` (`checkpoints/hybrid_afterstate_pi.json`):** Uses the same value table $V[a, D, b]$ and 1-step inference rule, but updates $V$ strictly from observed hybrid Monte-Carlo returns $G_t$ across 4 policy-iteration rounds (`4 × 2,048 = 8,192` hybrid episodes, `45,545` steps, `40,541` relaxed MD swaps, `0` instabilities, `2,116` distinct starts, seed bases `710_000..740_000`, `192.52 s` wall time, Polyak blend $\alpha = 0.7$ after iteration 0, exploration $\epsilon \in \{0.12, 0.05, 0.02\}$).
+- **`Hybrid-MF-DoubleFQI` (`checkpoints/hybrid_mf_double_fqi.json`):** Model-free cross-fitted Double Backward Fitted Q-Iteration over compact state-action keys $(a, D, b, \Delta D, b_{\text{hit}}, \text{is\_sens}, \text{alt\_sig}, \text{level})$ (`837` learned keys plus coarse shrinkage prior $m = 8$). It collects 2 rounds × 10,240 hybrid episodes (`20,480` episodes, `122,310` steps, `99,168` relaxed MD swaps, `0` instabilities, `2,280` distinct starts, seed bases `750_000, 760_000`, `168.47 s` wall time). It uses no transition-model Bellman backups and no 1-step probability expectation at inference; it derives only the binary sensitive-site indicator via `obs["site_rates"][:, 0, 2] > 0.05`.
+- **`Untrained V=0 ablation` (`checkpoints/untrained_v0_ablation.json`):** Identical `HybridAfterstatePolicy` inference code with $V[a, D, b] = 0$ for all $D > 0$ (`0` training steps). Isolates the contribution of learned multi-step value estimates from the 1-step rate expectation.
 
-During training, a small development subset selected a checkpoint within each fit. We then scored the selected checkpoints on 256 development starts in each of two settings, a hexagon with a tight action limit and a corridor with damage-sensitive sites. The site model evaluates the expected objective over possible outcomes. Regret is 100 times the difference between the optimal expected objective and the policy's expected objective. It includes costs, so it is distinct from a ring completion rate. We weighted the two settings equally. Smaller values are better.
+### Training resources and development diagnostics
 
-| Interactions per fit | Seed 17 | Seed 29 | Seed 41 | Median |
-|---:|---:|---:|---:|---:|
+The bundled December 17 sprint checkpoints were trained on CPU (`JAX_PLATFORMS=cpu`, single-threaded XLA/BLAS per process) with 32 workers across 32 logical shards (`64` episodes/shard per afterstate iteration, `320` episodes/shard per MF-DoubleFQI round, `40` FVI samples/shard per bucket capped at `400` total; `693.09 s` total wall time including diagnostics). The portable trainer `training/train_hybrid_rl.py` preserves those exact 32 logical shards and deterministic aggregation order while capping concurrent processes at `--workers <= 16`.
+
+| Model | Hybrid episodes | Hybrid steps | Relaxed MD swaps | Unstable | Distinct train starts | Dev-256 regret (pp) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `Hybrid-Afterstate-FVI` (primary) | 2,048 | 10,946 | 9,818 | 0 | 1,253 | 0.904 |
+| `Hybrid-Afterstate-PI` | 8,192 | 45,545 | 40,541 | 0 | 2,116 | 2.373 |
+| `Hybrid-MF-DoubleFQI` | 20,480 | 122,310 | 99,168 | 0 | 2,280 | 2.899 |
+| `Untrained V=0 ablation` | 0 | 0 | 0 | 0 | 0 | 58.324 |
+
+Development regret is the shortfall in expected return relative to the joint planner, multiplied by 100. FVI had the smallest shortfall among the three learners on the 256-start `hex_tight_actions` exact-chain benchmark (`checkpoints/train_summary.json`). Training used seed bases `710_000..760_000`, disjoint from the three evaluation draws (`demo` 845319, `repeat` 3182026, and new draw `unseen` 20261218). Because the 5-hop initial configuration space on this 5 × 4 lattice is finite, random training starts partially overlap the evaluation draws; `results.json` reports both full-draw metrics and novel-start-only subsets (`checkpoints/train_starts.json`). On the 128 novel evaluation episodes not seen in FVI's 1,253 training starts, `Hybrid-Afterstate-FVI` achieved `96/128` completions (`75.0%`), `24` damaged sheets (`18.8%`), and mean $J = +0.5267$, compared with its overall 320-trial rate (`237/320 = 74.1%`, $J = +0.5247$).
+
+## Historical MF-EdgePPO baseline (December 16, 2026)
+
+The earlier policy (`mf_edge_ppo.npz`, `edge_policy.py`) is retained in both the repository and `fabrication.zip` under the key `mf_edge_ppo` to document what changed and why.
+
+The December 16 run trained a 22,337-parameter PyTorch actor-critic network on CPU (`JAX_PLATFORMS=cpu`, CUDA disabled, one PyTorch thread per fit). Six processes ran the two longer budgets and three seeds (`17, 29, 41`) concurrently. The selected seed-17 checkpoint at `196,608` hybrid interactions (`168,586` relaxed MD swaps, `0` instabilities) recorded `4,050.46 s` elapsed time including development checks. PPO used `1,024`-step rollouts, minibatches of `256`, up to `4` epochs per update, clip range `0.15`, discount `1.0`, GAE $\lambda = 0.95$, target KL `0.02`, Adam ($\epsilon = 10^{-5}$, cosine LR `3e-4 -> 4.5e-5`), linear entropy decay `0.015 -> 0.002`, smooth L1 value loss (weight `0.25`), and gradient-norm clipping `0.5`.
+
+| Interactions per fit | Seed 17 | Seed 29 | Seed 41 | Median dev regret (pp) |
+| --- | ---: | ---: | ---: | ---: |
 | 12,288 | 59.058 | 59.932 | 44.557 | 59.058 |
 | 49,152 | 18.850 | 55.992 | 43.230 | 43.230 |
 | 196,608 | 18.103 | 16.239 | 18.432 | 18.103 |
 
-We chose the budget with the lowest median regret and retained its middle seed. Seed 29 had the lowest individual regret at that budget. The paper reports a single selected policy, so the two public trial series do not measure variation across training seeds. See the [per-fit records](fits.json) for checkpoint identifiers, recorded timing and selection scores. The field best_dev_neg_regret is the earlier checkpoint selection statistic on the smaller subset.
+See `fits.json` for per-fit hashes, timings, and development scores. Across all 320 paired hybrid evaluation episodes, `mf_edge_ppo` collapsed to exposure level 2 on all `1,822/1,822` shots (including `200` shots from unreachable dead states), requested `40` immediate reversals of the preceding command, and completed `176/320` rings ($J = +0.3257$). Moving to exact joint-matching afterstate value estimation (`Hybrid-Afterstate-FVI`) eliminated dose collapse (`[67, 988, 741]` across levels 1/2/3), cut reversals to `2`, lifted completion to `237/320` ($J = +0.5247$), and used about one eighteenth as many hybrid steps (`10,946` vs. `196,608`).
 
-## Reward comparison
+## Starter Q-learning reward comparison
 
-The two tabular controls used the same learning rate (0.2), discount (0.95), exploration probability (0.25), seed (17) and budget (1,536 interactions). With only a completion bonus of one, all 882 stored states retained zero action values. With a bonus of ten, a damage cost of eight, a charge of 0.08 per unit of exposure and 0.02 per shot, the policy made some different choices.
-
-In the first 128 trials neither policy finished a ring. Adding costs changed mean final occupancy from 52.5% to 52.1%, mean exposure from 5.80 to 6.30 and the number of damaged sheets from 38 to 36. The second table lacked an entry at 675 of 752 decisions. Charging for dose did not reduce mean exposure in this run. The simultaneous change in bonus and penalties prevents attribution to any single term. One short fit per reward gives little information about performance after longer training.
+The two upstream tabular Q agents (`sparse-agent.json`, `shaped-agent.json`) and the upstream exposure learner (`exposure-agent.json`) used seed `17`, `1,536` hybrid steps (`887`, `1,024`, and `1,192` relaxed swaps respectively). The Q tables used learning rate `0.2`, discount `0.95`, and $\epsilon = 0.25$. Both tabular Q tables key on persistent slot-ordered configurations and missed `88.2%–90.9%` of decision states across all three evaluation draws, yielding `0/320` completions for both `sparse` and `shaped`. The upstream `exposure` learner paired greedy placement with learned exposure selection and completed `213/320` rings at high sheet damage (`97/320`, `30.3%`, $J = +0.3456$).
 
 ## Reproduction
 
-The [training instructions](training/README.md) cover the 32-step smoke run, a full fit and the three-seed development selector. The short run reproduced the original loop's seven exported arrays and metadata exactly in our test environment. The long run was not repeated for this packaging check. The [notebook](atomfab_submission.ipynb) refits the three short controls and reads the existing PPO weights. Only the stored policy and its summary accompany the notebook. The other eight PPO checkpoints are identified by their hashes.
+- **Direct `train_agent(env)` API & smoke check:** See [training/README.md](training/README.md). `JAX_PLATFORMS=cpu python training/train_hybrid_rl.py --smoke` runs `train_agent(env)` for FVI, PI, and DoubleFQI on `FabricationEnv(..., backend="hybrid")`.
+- **Full 32-shard hybrid RL refit:** `JAX_PLATFORMS=cpu python training/train_hybrid_rl.py --workers 16 --out-dir training_runs/hybrid_full`.
+- **Historical MF-EdgePPO trainer:** `training/train_mf_edge_ppo.py` (optional PyTorch dependency in `training/requirements.txt`).
+- **Offline verification:** Extract `fabrication.zip` and run `python fabrication_policy.py` to verify all `4,160` hybrid trajectories (`320` episodes × `13` controllers).

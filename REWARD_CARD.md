@@ -1,15 +1,36 @@
-# Reward Card · Project 3.18 AtomFab Gym
+# What the beam controller optimizes
 
-Structured experimental specification for learning versus non-myopic planning in simulated silicon-ring assembly on graphene (aligned with ATHENA Science Driver #3: direct atomic fabrication through electron-beam manipulation).
+The target is a ring at sites 22, 23, 37, 38, 39 and 40 on a periodic 5 × 4 graphene sheet. Two sites are protected and two have a higher damage rate. Each start has a minimum joint assignment distance of five swaps. Seven commands at three exposure units apiece can use at most 21 of the 24 available units.
 
-| Field | Specification |
-|---|---|
-| **Scientific objective** | Assemble a six-atom silicon hexagon at target sites `(22, 23, 37, 38, 39, 40)` on an 80-site ($5\times 4$) periodic graphene lattice within 7 electron-beam shots and 24 synthetic exposure units (minimum matching distance starts at 5 swaps). |
-| **Observables** | Current silicon occupancy, target mask, protected/sensitive sites, remaining shot and exposure budgets, graph neighbors, and the simulator's public site transition probabilities (`site_rates`). |
-| **Instrument-addressable actions** | Select a silicon atom, an adjacent carbon neighbor, and an exposure level (up to 3 units per shot, so 7 shots can spend at most 21 of 24 exposure units; the effective constraint is the 7-shot limit). |
-| **Costs and reward formulations** | **Joint planner (`ExactJointDPController`)**: terminal completion `+1.0`, immediate step reward $r = -\lambda_{\text{dmg}}\,p_{\text{dmg}} - 0.004\,\text{dose} - 0.002$ (default $\lambda_{\text{dmg}} = 0.85$). **MF-EdgePPO**: same penalty terms plus potential-based distance shaping $\phi(\text{after}) - \phi(\text{before})$ trained for 196,608 hybrid interactions (seed 17, 67.5 min on 1 CPU thread, 22,337 actor params). **Tabular Q controls**: 1,536 interactions comparing sparse `+1` vs shaped `+10 / -8 / -0.08 / -0.02`. |
-| **Isolated reward-weight sensitivity (Pareto frontier)** | Varying only $\lambda_{\text{dmg}} \in \{0.20, 0.50, 0.85, 1.40, 2.50\}$ in `pareto_sweep.py` on the exact paired hybrid draws reduces damaged sheets monotonically (`29 → 20` on 128 trials; `13 → 6` on 64 fresh trials) by trading more shots (`5.02 → 5.61`) for lower mean exposure (`13.02 → 11.55`). At $\lambda_{\text{dmg}} = 2.50$ on the fresh 64-trial draw, `joint_dp` completes `47/64` rings with only `6` damaged sheets (beating the upstream risk planner's `41/64` completions and `7` damaged sheets). |
-| **Independent verification** | Matched paired evaluation across 128 development trials (seed `845319`, 123 distinct starts) and 64 fresh trials (seed `3182026`, 64 distinct starts) on the hybrid JAX-MD backend (four 0.25 fs Tersoff MD steps per proposed swap; `0/168,586` stability rejections in training). Metrics reported separately: exact ring completions, sheet damage count, final target occupancy, mean exposure, and mean shots. |
-| **Learning vs. planning result** | Zero-training backward-induction planning (`96/128` built, `24` damaged; `48/64` fresh) outperformed 196k-step model-free PPO (`70/128` built, `29` damaged; `37/64` fresh), upstream risk planning (`79/128`, `18` damaged), learned exposure (`82/128`, `41` damaged), and tabular Q-learning (`0/128`), empirically illustrating why explicit transition-model planning beats sample-inefficient online RL under tight shot budgets. |
-| **Transfer boundary** | Transition probabilities and exposure units are synthetic; `0` of `168,586` Tersoff MD checks rejected an exchange, so reported outcomes reflect the site-probability model. Physical STEM deployment requires empirical calibration of Si–C swap and knock-on damage probabilities vs. beam current and dwell time. |
-| **Runtime model policy** | Pure NumPy inference (`mf_edge_ppo.npz` or exact Bellman DP); zero language-model calls during control. |
+The controller sees the occupied sites, neighbors, target and protected masks, remaining budgets, legal commands and public site rates. It chooses one silicon atom, a neighboring carbon site and an exposure level. The simulator samples the outcome and checks each proposed exchange with four 0.25 fs steps of molecular dynamics. A damaged sheet ends the trial.
+
+## Comparing trajectories
+
+For every controller, the [notebook](atomfab_submission.ipynb) recomputes the same return from recorded events.
+
+$$J = \mathbf{1}_{\mathrm{complete}} - 0.85\,\mathbf{1}_{\mathrm{damage}} - 0.004 E - 0.002 N$$
+
+Here $E$ is total synthetic exposure and $N$ is the number of shots. Completion requires all six sites simultaneously. Mean occupancy gives partial credit on failed trials. We report the components separately because the relative cost of a damaged sheet is a design choice.
+
+## What was learned
+
+- Fitted value iteration estimates continuation values on states sampled from the hybrid environment. Policy iteration uses sampled returns. Both use public probabilities to score one command at a time. Clearing the learned table while retaining the terminal rules reduced completions from 237 to 34 in 320 trials.
+- Double fitted Q iteration estimates action values from observed transitions. It uses a sensitivity flag derived from the site's damage rate. It does not weight possible outcomes with a transition model at inference.
+- The earlier PPO controller used a distance potential and a curriculum with several damage weights. The exposure learner chooses the dose for a greedy placement. Their training budgets and choices differ.
+- The sparse starter Q reward pays one for completion. The shaped variant pays ten for completion and deducts eight for damage, 0.08 per exposure unit and 0.02 per command. Both use seed 17 and 1,536 steps. This comparison holds the learning method and budget fixed.
+
+## What happens if damage costs more?
+
+The separate joint planner uses backward induction. In the [sweep](pareto_sweep.json), only its damage penalty changes. All runs use identical seeds, budgets and hybrid physics within each draw.
+
+| Damage weight | Completed / 128 | Damaged / 128 | Completed / 64 | Damaged / 64 |
+|---:|---:|---:|---:|---:|
+| 0.20 | 96 | 29 | 49 | 13 |
+| 0.50 | 95 | 26 | 49 | 11 |
+| 0.85 | 96 | 24 | 48 | 10 |
+| 1.40 | 95 | 23 | 48 | 9 |
+| 2.50 | 88 | 20 | 47 | 6 |
+
+![Completion and damage counts for two draws. Numbers beside joint planner settings give the damage penalty.](figures/pareto.png)
+
+The largest penalty spared nine sheets and cost eight completed rings on the first draw relative to the smallest penalty. The learned policies were held fixed in this analysis. These probabilities describe a simulator. A microscope would require measured exchange and damage rates at each beam setting.

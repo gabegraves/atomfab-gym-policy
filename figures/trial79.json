@@ -1,0 +1,188 @@
+{
+  "hybrid_afterstate_fvi": [
+    {
+      "sites": [
+        22,
+        23,
+        37,
+        39,
+        41,
+        42
+      ],
+      "origin": null,
+      "landing": null,
+      "exposure": 0
+    },
+    {
+      "sites": [
+        22,
+        23,
+        37,
+        38,
+        41,
+        42
+      ],
+      "origin": 39,
+      "landing": 38,
+      "exposure": 2
+    },
+    {
+      "sites": [
+        22,
+        23,
+        37,
+        38,
+        40,
+        42
+      ],
+      "origin": 41,
+      "landing": 40,
+      "exposure": 4
+    },
+    {
+      "sites": [
+        22,
+        23,
+        37,
+        38,
+        40,
+        41
+      ],
+      "origin": 42,
+      "landing": 41,
+      "exposure": 6
+    },
+    {
+      "sites": [
+        22,
+        23,
+        37,
+        38,
+        39,
+        41
+      ],
+      "origin": 40,
+      "landing": 39,
+      "exposure": 8
+    },
+    {
+      "sites": [
+        22,
+        23,
+        37,
+        38,
+        39,
+        40
+      ],
+      "origin": 41,
+      "landing": 40,
+      "exposure": 10
+    }
+  ],
+  "old_mf_edge_ppo": [
+    {
+      "sites": [
+        22,
+        23,
+        37,
+        39,
+        41,
+        42
+      ],
+      "origin": null,
+      "landing": null,
+      "exposure": 0
+    },
+    {
+      "sites": [
+        22,
+        23,
+        37,
+        39,
+        40,
+        42
+      ],
+      "origin": 41,
+      "landing": 40,
+      "exposure": 2
+    },
+    {
+      "sites": [
+        22,
+        23,
+        37,
+        39,
+        40,
+        41
+      ],
+      "origin": 42,
+      "landing": 41,
+      "exposure": 4
+    },
+    {
+      "sites": [
+        22,
+        23,
+        38,
+        39,
+        40,
+        41
+      ],
+      "origin": 37,
+      "landing": 38,
+      "exposure": 6
+    },
+    {
+      "sites": [
+        22,
+        23,
+        37,
+        39,
+        40,
+        41
+      ],
+      "origin": 38,
+      "landing": 37,
+      "exposure": 8
+    },
+    {
+      "sites": [
+        22,
+        23,
+        38,
+        39,
+        40,
+        41
+      ],
+      "origin": 37,
+      "landing": 38,
+      "exposure": 10
+    },
+    {
+      "sites": [
+        22,
+        23,
+        37,
+        39,
+        40,
+        41
+      ],
+      "origin": 38,
+      "landing": 37,
+      "exposure": 12
+    },
+    {
+      "sites": [
+        22,
+        23,
+        38,
+        39,
+        40,
+        41
+      ],
+      "origin": 37,
+      "landing": 38,
+      "exposure": 14
+    }
+  ]
+}

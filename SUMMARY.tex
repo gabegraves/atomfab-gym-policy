@@ -1,94 +1,67 @@
-\documentclass[11pt,letterpaper]{article}
+\documentclass[letterpaper,10pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage[helvet]{sfmath}
-\usepackage[scaled=.94]{helvet}
+\usepackage[scaled=.96]{helvet}
 \renewcommand{\familydefault}{\sfdefault}
-\usepackage[margin=0.84in,top=0.74in,bottom=0.74in]{geometry}
-\usepackage{graphicx,amsmath,booktabs,microtype,caption,titlesec}
-\usepackage[hidelinks]{hyperref}
-\titleformat{\section}{\large\bfseries}{\thesection.}{.5em}{}
-\titlespacing*{\section}{0pt}{10pt}{4pt}
-\captionsetup{font={small,sf},labelfont=bf,labelsep=period,justification=justified,
- singlelinecheck=false,skip=4pt}
-\renewcommand{\figurename}{Fig.}
-\setlength{\parindent}{1.4em}
-\setlength{\parskip}{2pt}
-\setlength{\intextsep}{8pt}
-\setlength{\abovedisplayskip}{6pt}
-\setlength{\belowdisplayskip}{6pt}
-\pagestyle{empty}
-\newcommand{\paper}[3]{%
-\hypersetup{pdftitle={#1},pdfauthor={#2}}%
-\begin{center}
-{\fontsize{16}{18.5}\selectfont\bfseries #1\par}
-\vspace{5pt}
-{\normalsize #2\par}
-{\small Microscopy Hackathon 3, Project #3\par}
-\end{center}}
-\newcommand{\refs}{\section*{References}\small\setlength{\parindent}{0pt}}
+\usepackage[left=.72in,right=.72in,top=.54in,bottom=.54in]{geometry}
+\usepackage{graphicx,booktabs,microtype,xcolor}
+\definecolor{link}{HTML}{075E69}
+\usepackage[colorlinks,urlcolor=link,pdfauthor={Gabe Graves},pdftitle={Learning to close a silicon ring in seven simulated beam shots}]{hyperref}
+\DeclareMathSizes{9.5}{9}{6}{5}\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\newcommand{\head}[1]{\vspace{4pt}{\fontsize{12}{14}\selectfont\bfseries #1\par}\vspace{2pt}}
+\newcommand{\body}[1]{{\fontsize{10.25}{11.9}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\captiontext}[1]{{\fontsize{9.25}{10.65}\selectfont #1\par}\vspace{4pt}}
+\newcommand{\fine}[1]{{\fontsize{8.7}{10}\selectfont #1\par}\vspace{2pt}}
 \begin{document}
-\paper{Learning and planning for simulated silicon placement in graphene}{Gabe Graves}{3.18}
-
-\section*{Abstract}
-Assembling a six-membered silicon ring in graphene can require moving an atom that already occupies a target site. We compared nine controllers in AtomFab Gym~[1] with a limit of seven beam exposures per trial. On 128 paired trials a policy trained by proximal policy optimization (PPO) completed 70 rings. The supplied exposure learner used greedy placement and completed 82. Our joint planner used known exchange probabilities without training. It completed 96 rings and damaged 24 sheets, compared with 79 rings and 18 damaged sheets for the supplied risk planner.
-
-\section{Fabrication task and methods}
-The target occupied six adjacent sites on an 80-site periodic graphene sheet. Each initial arrangement required at least five exchanges. Each action selected a silicon atom, a neighboring carbon site and an exposure. It could yield an intended or unintended exchange, a miss or damage. For a proposed exchange, the hybrid simulator integrated four molecular dynamics steps of 0.25~fs using Tersoff forces~[2] to check the resulting structure. Even at maximum exposure, seven shots would use only 21 of the 24 available units.
-
-We trained PPO~[3] in single precision with Adam for 196,608 hybrid interactions. Seed 17 ranked second among three seeds on the development tasks. This fit took 67.5~min with one PyTorch CPU thread. None of the 168,586 simulated exchanges failed the stability check. The policy used target distances, local occupancy, remaining budgets and the simulator's exchange probabilities. The reward included progress, completion and penalties for damage, exposure and beam use. The joint planner used those probabilities to evaluate each configuration by backward induction.
-
-\begin{figure}[!ht]
-\centering
-\includegraphics[width=.94\linewidth]{figures/trial79.png}
-\caption{Silicon positions in trial 79. Each column shows the latest exchange from the starting site to the destination. Amber disks represent silicon and green circles mark targets. The last column shows shot seven for PPO and shot five for joint planning. Exposure is in simulator units.}
-\end{figure}
-
-\section{Results}
-In trial 79 all seven requested exchanges occurred, yet PPO failed (Fig.~1). After filling site 40, PPO moved an atom to 41 and spent five shots moving another between 37 and 38. The joint planner moved the outside atom through 57 to 56, then filled 38 from 39 and 39 from 56. The joint and risk planners each finished in five shots.
-\clearpage
-
-\noindent We paired the controllers by initial configuration and episode seed. The 128 trials used in development contained 123 distinct starts (seed 845319). Following controller selection we sampled another 64 trials (seed 3182026). All 64 starts were distinct within the second series and four had occurred in the first series.
-
-\begin{table}[!ht]
-\centering
-\caption{The first two controllers are ours. AtomFab Gym supplied the other seven. The first five outcomes summarize 128 trials and the last column gives completions on 64 further trials. Accuracy is the mean fraction of target sites occupied. Damage counts trials. Exposure and shots are means over all attempts.}
-\small
-\setlength{\tabcolsep}{5pt}
-\begin{tabular}{@{}lrrrrrr@{}}
+{\centering\fontsize{16}{18}\selectfont \bfseries Learning to close a silicon ring in seven simulated beam shots\par}\vspace{2pt}
+{\centering\fontsize{11}{13}\selectfont Gabe Graves, Trained Matter\par}\vspace{1pt}
+{\centering\fontsize{9.5}{11.5}\selectfont Microscopy Hackathon 3, Project 3.18\par}\vspace{3pt}
+\head{Abstract}
+\body{I trained an agent in AtomFab Gym [1] to build a ring of six silicon atoms in graphene with up to seven shots of a simulated electron beam. It weighs the risk of damage against the value of each possible next arrangement. In 320 paired trials it completed 237 rings and damaged 57 sheets. The baseline that learns only the exposure completed 213 rings and damaged 97 sheets. My agent took 0.94 more shots per trial at similar exposure. A separate planner closed 240 rings without training.}
+\head{Two spare shots}
+\body{The target was a single hexagon on an 80-site periodic graphene sheet. Each start required at least five swaps. For each shot the controller chose a silicon atom, a neighboring carbon and an exposure of one, two or three synthetic units. Even seven shots at the highest exposure could spend only 21 of the 24 allowed units.}
+\body{At ordinary sites, raising exposure from level two to three increased the probability of an intended exchange from 80\% to 92\% and the risk of damage from 1.6\% to 3.5\%. At two sensitive sites, the same change raised damage risk from 32\% to 42\%. Two other sites were protected. The simulator sampled an intended swap, unintended swap, miss or damage. The hybrid JAX MD simulator checked each proposed swap with 1~fs of molecular dynamics using Tersoff forces [2]. Damage ended the trial. Success required all six sites at once.}
+\head{Learning the value of the next arrangement}
+\body{For each possible swap, I matched all six silicon atoms to the six target sites to minimize total path length. This distance gives a lower bound on the swaps still needed. My controller, Hybrid-Afterstate-FVI, combines public probabilities for the next shot with a table of future values. The table groups arrangements by shots left, matching distance and whether avoiding sensitive sites increases that distance.}
+\body{I collected 2,048 episodes on 32 CPU workers with training seed base 710000. Exploration favored moves that shortened the distance. The run took 10,946 hybrid steps across 1,253 distinct starts. All 9,818 proposed swaps passed the dynamics check. Fitted value iteration (FVI) took 4.3~s excluding collection. Starting with one shot left, I averaged the best expected return across sampled arrangements in each group, then repeated for larger budgets.}
+\body{The controller sees the lattice, occupancy, target, budgets and site probabilities. It scores each legal shot by weighting the values after an intended swap, an unintended swap or a miss. Completion earns one. Damage costs 0.85, each exposure unit costs 0.004 and each shot costs 0.002. A separate planner uses dynamic programming (DP) with the same costs. It searches to the last shot and is exact for a reduced site model that pools unreachable states.}
+\head{When every shot works but the ring stays open}
+\body{My earlier neural policy used proximal policy optimization (PPO) [3] with a progress reward. Each fit used 196,608 hybrid steps. I kept seed 17 because its development score fell between those of seeds 29 and 41. It took 67.5~min on one CPU thread. In trial 79, PPO repeated a swap that could no longer close the ring (Fig. 1).}
+{\centering\includegraphics[width=6.86in]{figures/trial79.png}\par}\vspace{2pt}
+\captiontext{\textbf{Fig. 1.} First draw, trial 79. Amber disks show silicon, green circles mark targets and arrows show recorded swaps. FVI moved the atom at 39 into the gap at 38. This freed site 39 for the atom that entered at 40. The risk planner took the same five shots. PPO filled 40 first and moved the outside atom to 41. Its last five shots shuttled one atom between 37 and 38. Every swap worked, but the gap moved. All shots used level two. The last column shows shot five for FVI and seven for PPO.}
+\newpage
+\head{Reliability on matched starts}
+\body{The ten controllers in Table 1 shared starting positions and episode seeds. Two draws informed development. Seed 845319 gave 123 distinct starts in 128 trials and seed 3182026 gave 64 in 64. A new draw with seed 20261218 gave 126 in 128. Across draws, 297 starts were distinct. All 3,200 trajectories in the table were valid. Three other baselines built no rings in 320 trials each. Sparse Q learning damaged 91 sheets, shaped Q learning 89 and random actions 72.}
+\captiontext{\textbf{Table 1.} Rings built and sheets damaged count trials. Accuracy is mean final occupancy of the six targets. Mean exposure in synthetic units, shots and return at the stated costs include failures. The last two columns show the new draw alone.}
+{\fontsize{9.5}{11.4}\selectfont\setlength{\tabcolsep}{0pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
 \toprule
-Controller & Built (128) & Accuracy & Damage & Exposure & Shots & Built (64) \\
-\midrule
-PPO policy &70&89.1\%&29&11.08&5.54&37\\
-Joint planner &96&90.2\%&24&12.80&5.45&48\\
-\midrule
-Learned exposure &82&86.7\%&41&13.04&4.60&47\\
-Risk planner &79&89.2\%&18&11.45&5.64&41\\
-Dose-aware &73&89.2\%&33&11.02&5.41&39\\
-Greedy &6&68.1\%&17&6.46&6.46&4\\
-Random &0&47.1\%&31&11.93&6.16&0\\
-Q learning, completion &0&52.5\%&38&5.80&5.80&0\\
-Q learning, costs &0&52.1\%&36&6.30&5.88&0\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-The PPO policy chose exposure level two on all 709 shots in the first series and all 370 in the second. Its 58 failures in the first series split evenly between damage and exhaustion of the shot budget. The supplied exposure learner completed 12 more rings and damaged 12 more sheets (Table~1). On the second draw it finished one ring behind the joint planner.
-
-The joint planner completed 23 rings that the risk planner missed. The reverse occurred in six trials. Joint planning used an additional 1.36 exposure units per trial on average. It assigned a cost of 0.85 to damage, 0.004 to each exposure unit and 0.002 to each shot. Trial 10 illustrates the cost of that choice. Both PPO and the joint planner began with an unintended exchange. PPO recovered, whereas the planner used the highest exposure on its final shot and the sheet was damaged.
-
-\section{Discussion}
-We trained each supplied Q learner for 1,536 interactions (seed 17). The completion-only reward of one left all 882 stored states with zero values. The controller chose the first legal action in all 742 decisions. Raising the reward to ten and charging eight for damage, 0.08 per exposure unit and 0.02 per shot changed some choices, but still yielded no rings. The second table lacked entries for 675 of 752 decisions. Limited state coverage and the change in reward scale complicate interpretation.
-
-Only the two Q learners isolate the reward change. With costs included, mean exposure rose from 5.80 to 6.30 units despite the penalty. Neither reward overcame sparse coverage. Joint planning requires known transition probabilities, which would need calibration on an instrument.
-
-\refs
-[1] G. Lorenz. \href{https://github.com/glorenz1/atomfab-gym/tree/28e3492c5cb6b50b943d418387cbcced1f6af98b/hackathon}{AtomFab Gym 0.6.3, hybrid simulator and starter notebook}.
-
-[2] J. Tersoff. \href{https://doi.org/10.1103/PhysRevB.39.5566}{Modeling solid-state chemistry: Interatomic potentials for multicomponent systems}. Phys. Rev. B 39, 5566 (1989).
-
-[3] J. Schulman et al. \href{https://arxiv.org/abs/1707.06347}{Proximal Policy Optimization Algorithms}. arXiv 1707.06347 (2017).
-
-\textbf{Reproduction.} Extract \texttt{fabrication.zip} and run \texttt{python fabrication\_policy.py} inside it. See the training records for the seed comparison. No language model controls the beam.
-
-\textbf{AI assistance.} GPT-6.3 Astra drafted the report and narration and assisted with code. Inkling v4.2 and Smaug helped edit the text. Chatterbox synthesized the voice.
+ & \multicolumn{6}{c}{All 320 trials} & \multicolumn{2}{c}{New 128 trials} \\
+\cmidrule(r){2-7}\cmidrule(l){8-9}
+Controller & Built & Damage & Acc. \% & Exposure & Shots & Return & Built & Damage \\ \midrule
+Afterstate FVI & 237 & 57 & 90.94 & 13.33 & 5.61 & 0.525 & 95 & 22 \\
+Afterstate PI & 230 & 61 & 90.26 & 13.11 & 5.45 & 0.493 & 90 & 23 \\
+DoubleFQI & 229 & 66 & 89.48 & 12.92 & 5.38 & 0.478 & 91 & 26 \\
+MF-EdgePPO & 176 & 63 & 90.00 & 11.39 & 5.69 & 0.326 & 69 & 25 \\ \addlinespace[2pt]
+Zero value & 34 & 30 & 66.93 & 8.94 & 6.66 & -0.023 & 11 & 12 \\ \addlinespace[2pt]
+Learned exposure & 213 & 97 & 88.02 & 13.26 & 4.67 & 0.346 & 84 & 40 \\
+Risk planner & 193 & 41 & 89.43 & 11.64 & 5.78 & 0.436 & 73 & 16 \\
+Dose-aware & 189 & 68 & 90.10 & 11.35 & 5.59 & 0.353 & 77 & 25 \\
+Greedy & 12 & 51 & 67.14 & 6.39 & 6.39 & -0.136 & 2 & 23 \\ \addlinespace[2pt]
+Exact joint DP & 240 & 58 & 91.35 & 13.04 & 5.52 & 0.533 & 96 & 24 \\
+\bottomrule\end{tabular*}\par}\vspace{5pt}
+\body{FVI completed 46 trials where the exposure learner failed. The reverse occurred 22 times. On the new draw the split was 16 to 5. Of 128 new trials, 82 began on layouts seen during FVI training. FVI finished 37 of the other 46. Across all draws it built 96 rings in 128 trials on layouts absent from training.}
+\head{FVI raised exposure as spare shots ran out}
+{\centering\includegraphics[width=6.68in]{figures/levels.png}\par}\vspace{2pt}
+\captiontext{\textbf{Fig. 2.} Percentage of shots at the highest exposure across 320 trials per controller. Spare shots equal shots left minus the minimum matching distance before firing. Bars exclude states already too far away to finish. FVI chose level three on 113 of 1,047 shots with two to spare and 430 of 439 with none.}
+\body{The exposure learner used greedy placement and learned dose in 1,536 steps with seed 17. It chose level three on 1,374 of 1,495 shots. On trial 8 of the new draw, it finished in seven shots. Unintended swaps on shots two and five left FVI at least four swaps short with only two shots left.}
+\body{FVI damaged 40 fewer sheets than the exposure learner but used 301 more shots. Damage can end a run early. Against the risk planner, FVI built 44 more rings but damaged 16 more sheets. Raising the damage cost to three and rescoring the same trials puts risk planning ahead of FVI, with mean returns of 0.161 and 0.142.}
+\head{What the learned values contribute}
+\body{Zeroing the learned values while keeping the probabilities, terminal reward and costs fixed reduced completions to 34. The separate DP planner closed 240 rings without training. FVI alone finished four trials and DP alone finished seven.}
+\body{Policy iteration (PI) estimated values from observed returns in 45,545 steps (193 s). Model-free DoubleFQI learned action values in 122,310 steps (168 s). It used a sensitivity flag but no explicit transition model. Both fits used 32 CPU workers. FVI had the smallest expected return gap to DP among these three fits on 256 development starts. Different budgets and rewards confound the algorithm comparison.}
+\body{These results cover one simulated target and one fit per learner. Exposure has no conversion to dwell time. A microscope test would first need measured swap and damage rates at each beam setting. A 1~fs check cannot establish long-term stability.}
+\fine{\textbf{References.} [1] G. Lorenz, \href{https://github.com/glorenz1/atomfab-gym/tree/28e3492c5cb6b50b943d418387cbcced1f6af98b/hackathon}{AtomFab Gym 0.6.3}.   [2] J. Tersoff, \href{https://doi.org/10.1103/PhysRevB.39.5566}{Phys. Rev. B 39, 5566 (1989)}.   [3] J. Schulman et al., \href{https://arxiv.org/abs/1707.06347}{PPO (2017)}.}
+\fine{\textbf{Replay.} Extract fabrication.zip and open report.html at trial 79. Run python make\_figure.py in the repository to rebuild both figures.}
 \end{document}

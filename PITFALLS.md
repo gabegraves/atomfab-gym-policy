@@ -1,23 +1,17 @@
-# Pitfalls and Executable Pre-Checks · Project 3.18 AtomFab Gym
+# Reading the paired trials
 
-Observed learning, planning, and simulation pitfalls in AtomFab Gym and the concrete verification checks built into the submission and supplementary Pareto sweep.
+## An intended exchange can undo the previous shot
 
-1. **Model-free RL policy collapse under tight shot budgets (exposure collapse & oscillation).**
-   - *Observed failure:* After 196,608 hybrid interactions, MF-EdgePPO chose exposure level 2 on all 1,079 evaluation shots (failing to adapt dose to risk) and spent five consecutive shots oscillating one atom between sites 37 and 38 in trial 79 (`figures/trial79.png`), closing only `70/128` rings vs `96/128` for zero-training backward induction.
-   - *Executable check:* Always benchmark RL policies against exact finite-horizon planning (`exact_joint_dp.py`) and inspect per-exposure action histograms alongside aggregate completion counts.
+Open trial 79 in the root viewer from [fabrication.zip](fabrication.zip). The PPO controller gets all seven requested exchanges. Its final five commands move the same atom between sites 37 and 38. It uses exposure level two on all 1,822 shots across the three draws. The new learner recomputes a joint assignment after each candidate exchange and chooses all three exposure levels. It finishes this example in five shots at level two. The route alone differs here. Multiple aspects of training and control change in the full comparison.
 
-2. **Tabular Q-learning coverage collapse invalidates isolated Q reward comparisons.**
-   - *Observed failure:* Both 1,536-step tabular Q learners closed `0/128` rings; the sparse table retained zero values across all 882 stored states, and the cost-shaped table lacked entries for `675/752` decisions (actually raising mean exposure from `5.80` to `6.30`).
-   - *Executable check:* Report `state_coverage` explicitly (`fabrication_policy.py`) and isolate reward-weight sensitivity using a zero-coverage-gap planner sweep (`pareto_sweep.py` → `pareto_sweep.json`).
+## A counterexample
 
-3. **Unintended-swap risk and single-run cherry-picking (Trial 10 vs. 128-trial aggregate).**
-   - *Observed behavior:* In trial 10, both controllers suffer an unintended exchange; PPO recovers while `joint_dp` ($\lambda_{\text{dmg}}=0.85$) raises exposure on its final shot and damages the sheet. Looking at trial 10 alone reverses the aggregate conclusion (`96/128` vs `70/128`).
-   - *Executable check:* Pair single-trajectory illustrations (`report.html` episode 10 & 79) with full paired-trial tables and a fresh post-tuning draw (`repeat/`, seed `3182026`).
+On trial 8 in the third viewer, an unintended swap interrupts the FVI route on shot two. It runs out of shots. The exposure learner uses level three throughout and completes the ring. The [notebook](atomfab_submission.ipynb) prints both traces. Over 320 matched trials, only FVI completed 46, only the exposure learner completed 22, both completed 191 and neither completed 61.
 
-4. **Hybrid MD stability check never rejected an exchange in this regime.**
-   - *Observed behavior:* Across all `168,586` training relaxations and all `1,728` packaged evaluation trajectories, `unstable_count == 0`, meaning the 1 fs Tersoff relaxation did not filter outcomes in these runs.
-   - *Executable check:* Log `unstable_count` explicitly (`TRAINING.md`) rather than assuming short MD checks constrain physical stability.
+## What the aggregate can hide
 
-5. **Synthetic transition probabilities vs. physical STEM calibration.**
-   - *Observed limitation:* `ExactJointDPController` assumes known exact swap/damage probabilities from the simulator's `site_rates`.
-   - *Executable check:* Before running on a physical STEM, measure empirical swap/damage rates across beam dwell times and evaluate planner robustness under perturbed/uncertain transition tables.
+- A completed ring requires all six atoms in place. Mean final occupancy can stay high even when a controller repeatedly misses one site.
+- Damage stops an episode. Low average exposure or few commands can reflect early failure.
+- A fresh seed can repeat training configurations. In the third draw, 82 of 128 trials began at a configuration sampled during FVI training. The comparison on the remaining 46 is descriptive.
+- The fitted table and the joint planner both use public synthetic probabilities. The planner computes the future explicitly. The three-ring difference on this sample is too small to support an equivalence claim.
+- The molecular dynamics check lasts 1 fs per proposed swap. It cannot establish long-term stability or predict a safe physical beam dose.

@@ -1,0 +1,81 @@
+{
+  "n_workers": 32,
+  "lam_dmg": 0.85,
+  "models": {
+    "untrained_v0_ablation": {
+      "dev256": {
+        "comp_pct": 13.929,
+        "dmg_pct": 7.567,
+        "regret_pp": 58.324
+      },
+      "hybrid_steps": 0
+    },
+    "hybrid_afterstate_pi": {
+      "checkpoint": "checkpoints/hybrid_afterstate_pi.json",
+      "dev256": {
+        "comp_pct": 76.979,
+        "dmg_pct": 14.232,
+        "regret_pp": 2.373
+      },
+      "metadata": {
+        "algorithm": "Hybrid-Afterstate-PI (empirical hybrid Monte-Carlo policy iteration)",
+        "backend": "hybrid",
+        "episodes": 8192,
+        "hybrid_steps": 45545,
+        "relaxed_swaps": 40541,
+        "unstable_count": 0,
+        "distinct_train_starts": 2116,
+        "wall_seconds": 192.52,
+        "train_seed_bases": [
+          710000,
+          720000,
+          730000,
+          740000
+        ]
+      }
+    },
+    "hybrid_afterstate_fvi": {
+      "checkpoint": "checkpoints/hybrid_afterstate_fvi.json",
+      "dev256": {
+        "comp_pct": 77.902,
+        "dmg_pct": 13.546,
+        "regret_pp": 0.904
+      },
+      "metadata": {
+        "algorithm": "Hybrid-Afterstate-FVI (fitted value iteration over hybrid-visited states)",
+        "backend": "hybrid",
+        "episodes": 2048,
+        "hybrid_steps": 10946,
+        "relaxed_swaps": 9818,
+        "unstable_count": 0,
+        "distinct_train_starts": 1253,
+        "fit_seconds": 4.3,
+        "train_seed_base": 710000
+      }
+    },
+    "hybrid_mf_double_fqi": {
+      "checkpoint": "checkpoints/hybrid_mf_double_fqi.json",
+      "dev256": {
+        "comp_pct": 77.011,
+        "dmg_pct": 14.947,
+        "regret_pp": 2.899
+      },
+      "metadata": {
+        "algorithm": "Hybrid-MF-DoubleFQI (pure model-free cross-fitted double backward FQI)",
+        "backend": "hybrid",
+        "episodes": 20480,
+        "hybrid_steps": 122310,
+        "relaxed_swaps": 99168,
+        "unstable_count": 0,
+        "distinct_train_starts": 2280,
+        "q_keys": 837,
+        "wall_seconds": 168.47,
+        "train_seed_bases": [
+          750000,
+          760000
+        ]
+      }
+    }
+  },
+  "total_wall_seconds": 693.09
+}
